@@ -12,7 +12,8 @@
     let telephone = document.getElementById("telephone").value
     let major = document.getElementById("major").value
 
-    let x = `Hello! ${name} , I see that your are from ${address} and you are also pursuing ${major} and you can be contacted using ${telephone}.`
+    let x = `Hello! ${name} , I see that your are from ${address} 
+    and you are also pursuing ${major} and you can be contacted using ${telephone}.`
     document.getElementById("output1").innerHTML=x
     
  })
@@ -107,17 +108,22 @@
 
 
    //This is the component for the 6th item
-   const btn6 = document.getElementById("btn7")
+   const btn7 = document.getElementById("btn7")
 
    //for displaying the information
    btn7.addEventListener("click", () => {
   
       //create and initialize our variables
-      let cookies = document.getElementById("cookies").value
-      let convert = parseInt(cookies)
-      let calories = cookies * 75;
-      let x = `You have gained ${calories} calories `
+      let mal = document.getElementById("males").value
+      let fem = document.getElementById("females").value
+      let m = parseInt(mal)
+      let f = parseInt(fem)
+
+      m/= 20;
+      f/= 20;
+
+      let x = `There are ${m * 100}% males, and ${f * 100}% females `
   
-      document.getElementById("output6").innerHTML=x
+      document.getElementById("output7").innerHTML=x
       
    })
