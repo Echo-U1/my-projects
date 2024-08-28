@@ -27,23 +27,19 @@ btns.forEach((btn) => {
             count -= 5
 
         }else if (styles.contains('random')){
-
-            count = Math.floor(Math.random() * 200) -100;
-            
-
+           count = getRandomNumber();
             }
-
-        
         
         else{
             count = 0
         }
-        value.textContent = count
 
+       
+        value.textContent = count
 
         
 
-
+      
 
 
 
@@ -62,3 +58,9 @@ btns.forEach((btn) => {
     })
 })
 
+
+
+const getRandomNumber = () => {
+    const randN = Math.floor(Math.random() * 100);
+    return count >= 0.5? -randN : randN
+}
