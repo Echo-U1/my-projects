@@ -11,11 +11,16 @@ export default function App(){
         <br />
         <Body />
         <br />
-        <Body name = "Rens" food = "sda" isHealthy = {false} age = {20}/>        
-        <Body name = "El" food = "s" isHealthy = {false} age = {20}/>        
-        <Body name = "U1" food = "d" isHealthy = {false} age = {20}/>        
-        <Body name = "Chica" food = "s" isHealthy = {false} age = {20}/>        
-        <Body name = "Jamal" food = "s" isHealthy = {false} age = {20}/>      
+        <Body name = "Rens" food = "Potato" isHealthy = {true} age = {20}/>    
+        <br />
+        <Body name = "El" food = "Strawberry Shortcake" isHealthy = {false} age = {19}/>
+        <br />        
+        <Body name = "U1" food = "Burger" isHealthy = {false} age = {19}/>
+        <br />        
+        <Body name = "Chica" food = "Pizza" isHealthy = {false} age = {11}/>
+        <br />        
+        <Body name = "Jamal" food = "Hotdog" isHealthy = {false} age = {25}/>
+        <br />      
 
         <Footer />
         </>
