@@ -4,15 +4,20 @@ header{
 }
 
 .title{
+    border: 1px, solid rgb(221, 83, 18);
     border-top-left-radius: 50px;
     border-top-right-radius: 50px;
-    background-color: rgb(196, 37, 37);
-    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgb(150, 20, 20);
+    font-family:sans-serif;
     color: aliceblue;
     text-align: center;
-    font-size: large;
+    text-shadow: 0 5px 15px;
+    font-size: 20px;
     font-weight: bolder;
-    padding: 50px
+    padding: 50px;
+    padding-bottom: 10px;
+    padding: 10px;
+    
     
 }
 
@@ -20,8 +25,10 @@ header{
 Body{
     
     .name{
-      color: rgb(255, 88, 138);  
+        text-align: center;
+      color: rgb(255, 90, 61);  
       font-weight: bold;
+      text-shadow: 0 5px 15px;
     }
     p{
         border: 1px solid white;
@@ -43,20 +50,23 @@ Body{
 
 .background{
     padding: 500px;
-    padding-top: 200px;
-    padding-bottom: 200px;
+    padding-top: 50px;
+    padding-bottom: 50px;
     background-color: rgb(156, 0, 0);
-    background-image: url('https://i.pinimg.com/originals/75/2a/bc/752abcae3eea76aa7484f5d97f882cf0.gif');
+    background-image: url('https://wallpaperaccess.com/full/6604090.gif');
     
    
     .picture{
+      
         img{
-            height: 100%;
-            width: 100%;
-            box-shadow: 0 5px 20px;
-            border-radius: 60px;
+            
+            height: 350px;
+            width:350px;
+            margin-left: 190px;
+            
 
         }
+       
     }
 
 
