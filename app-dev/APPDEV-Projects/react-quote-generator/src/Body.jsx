@@ -1,5 +1,6 @@
-import PropTypes from 'prop-types'
-export default function Body(props) {
+import React, {useState} from 'react'
+export default function Body() {
+    
     const quotes = [
         "\"A good decision is based on knowledge and not on numbers.\"",
         "\"Be kind, for everyone you meet is fighting a harder battle.\"",
@@ -8,29 +9,37 @@ export default function Body(props) {
         "\"I am the wisest man alive, for I know one thing, and that is that I know nothing.\""
         ]
 
+        const [quote, setQuote] = useState(quotes[0]);
+        const [index,setIndex] = useState(0)
+
+        //random
+        function getRandomNumber(){
+           return Math.floor(Math.random() * quotes.length)
+        }
+
+        function randomQuotes(){
+
+            return quotes[getRandomNumber()]
+        }
+        function randomQuotesChange() {
+            setQuote(randomQuotes())
+        }
+
+
         //ordered
-        const btn = document.getElementById("btn")
-        const quote = document.querySelector(".quote")
-
+  
         let x = 0
-    btn.addEventListener("click", () =>{
+        function orderedQuotes(){
+            const nextIndex = (index + 1) % quotes.length
+            setQuote(quotes[nextIndex])
+            setIndex(nextIndex)
+         }
+
     
-    const orderNumber = x++
-    if(x == 5){
-        x = 0
-    }
-    quote.textContent = quotes[orderNumber]
-})
+  
 
 
-    //random
-    const btn2 = document.getElementById("btn2")
-    btn2.addEventListener("click", () =>{
-    
-        const randomNumber = Math.floor(Math.random()* quotes.length)
-        quote.textContent = quotes[randomNumber]
-    })
-    
+   
 
 
     return(
@@ -39,11 +48,11 @@ export default function Body(props) {
             <div class="container">
                 <h2>Quote: 
                     <span class="quote">
-                        Click to gain wisdom!
+                        {quote}
                     </span>
                 </h2>
-                <button class="btn btn-hero" id="btn">Ordered</button>
-                <button class="btn btn-hero" id="btn2">Random</button>
+                <button class="btn btn-hero" id="btn"  onClick={orderedQuotes}>Ordered</button>
+                <button class="btn btn-hero" id="btn" onClick={randomQuotesChange}>Random</button>
             </div>
         </main>
         
