@@ -1,29 +1,17 @@
-import { useState } from "react";
+import React from "react";
 import Pokemon from "./Pokemon";
 import Footer from "./Footer";
+import ErrorBoundary from "./ErrorBoundary";
 
 function App() {
-  const [searchName, setSearchName] = useState('');
-  const [inputValue, setInputValue] = useState('');
-
-  const handleSearch = () => {
-    setSearchName(inputValue.trim().toLowerCase());
-  };
-
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
-      handleSearch();
-    }s
-  };
-
   return (
-    <>
+    <ErrorBoundary>
       <div className="App">
         <h1>Pokédex</h1>
-        <Pokemon name={searchName} />
+        <Pokemon />
       </div>
       <Footer />
-    </>
+    </ErrorBoundary>
   );
 }
 
