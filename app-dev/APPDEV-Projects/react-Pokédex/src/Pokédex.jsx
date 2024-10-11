@@ -201,6 +201,7 @@ const Pokédex = () => {
   const handleTypeFilter = (type) => {
     setActiveType(type); // Set the active type for styling
     if (type === "all") {
+
       setFilteredPokemon(sinnohPokemon); // Show all Pokémon
     } else {
       const filtered = sinnohPokemon.filter((pokemon) =>
@@ -209,6 +210,14 @@ const Pokédex = () => {
       setFilteredPokemon(filtered);
     }
   };
+
+  const filterButtons = document.querySelectorAll('.filter-button');
+filterButtons.forEach(button => {
+  if (button.textContent.trim() === 'All') {
+    button.style.backgroundColor = 'black'; // Change background color
+    button.style.color = 'white'; // Change text color
+  }
+});
 
   const handleIconClick = (type) => {
     setSelectedType(type); // Show modal for the clicked type
@@ -304,7 +313,7 @@ const Pokédex = () => {
                               key={typeName}
                               src={typeIconUrls[typeName]}
                               alt={typeName}
-                              onClick={() => handleIconClick(typeName)} // Show modal when clicked
+                              onClick={() => handleIconClick(typeName)} 
                               className="type-icon"
                             />
                           );
