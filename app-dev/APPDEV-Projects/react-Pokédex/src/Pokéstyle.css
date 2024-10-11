@@ -11,8 +11,8 @@ html {
 
 header {
   text-align: center;
-  background-color: #c41010;
-  border-radius: 250px 250px 10px 10px; /* Top-left and top-right rounded corners */
+  background-color: #c42626;
+  border-radius: 250px 250px 20px 20px; /* Top-left and top-right rounded corners */
   padding: 10px 30px; /* Top/bottom padding and left/right margins */
   margin: 0 90px 20px;
  
@@ -20,16 +20,17 @@ header {
 
 .header-title {
   font-size: 7rem;
-  letter-spacing: 3px;
-  color: #ffcc00;
-  font-family: "Protest Strike", sans-serif;
-  margin-bottom: 0.5rem; /* Adjust as necessary */
+  letter-spacing: 10px;
+  color: #fffffe;
+  font-family: "Pokemon Solid", sans-serif;
+  margin: -50px 0 -10px 0px; /* Adjust as necessary */
 }
 
 .header-subtitle {
   font-size: 2rem;
-  color: #ffffff;
-  margin: 0; /* Set to 0 for consistent spacing */
+  color: #03a6cf;
+  font-weight: lighter;
+  margin: -50px 0 0px 0px ; /* Set to 0 for consistent spacing */
   font-family: "Bungee", sans-serif;
 }
 
@@ -40,7 +41,7 @@ header {
   justify-content: center;
   gap: 20px; /* Space between cards */
   background-color: rgba(95, 95, 95, 0.658); /* Transparent white background */
-  border-radius: 10px; /* Optional: rounded corners */
+  border-radius: 20px; /* Optional: rounded corners */
   padding: 20px; /* Optional: padding for the grid */
   animation: fadeIn 1s ease; /* Fade-in animation */
 }
@@ -160,6 +161,8 @@ ul {
   display: flex;
   flex-direction: column;
   align-items: center;
+  border-radius: 20px;
+  border: 1px solid black;
   justify-content: center;
   height: 100vh; /* Full viewport height */
   background-color: white; /* Set background to white */
@@ -170,7 +173,7 @@ ul {
   color: #333; /* Change this to the desired color */
   font-size: 1.5rem; /* Adjust font size as necessary */
   font-family: "Comfortaa", sans-serif; /* Match your chosen font */
-  margin-top: 20px; /* Adjust margin to position text below Pokéball */
+  margin-top: 300px; /* Adjust margin to position text below Pokéball */
 }
 
 .pokeball {
