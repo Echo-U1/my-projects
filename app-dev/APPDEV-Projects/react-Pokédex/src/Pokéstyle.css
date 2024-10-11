@@ -1,53 +1,55 @@
 /* Importing the Protest Strike font from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Protest+Strike:wght@400&display=swap');
-@import url('https://fonts.cdnfonts.com/css/pokemon-solid');
-@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Protest+Strike&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Mate+SC&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Protest+Strike:wght@400&display=swap");
+@import url("https://fonts.cdnfonts.com/css/pokemon-solid");
+@import url("https://fonts.googleapis.com/css2?family=Bungee&family=Protest+Strike&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Mate+SC&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap");
 
-html{
-  background-color: rgb(37, 35, 35)
-  ;
+html {
+  background-color: #181717;
 }
 
 header {
-    text-align: center;
-    background-color: #c41010;
-    border-top-left-radius: 50px;
-    border-top-right-radius: 50px;
-    padding: 10px;
-    margin-left: 30px;
-    margin-right: 30px;
+  text-align: center;
+  background-color: #c41010;
+  border-radius: 250px 250px 10px 10px; /* Top-left and top-right rounded corners */
+  padding: 10px 30px; /* Top/bottom padding and left/right margins */
+  margin: 0 90px 20px;
+ 
 }
 
 .header-title {
-    font-size: 7rem;
-    letter-spacing: 3px;
-    color: #ffcc00; 
-    font-family: 'Protest Strike', sans-serif;
-    margin-bottom: 0.5rem; /* Adjust as necessary */
+  font-size: 7rem;
+  letter-spacing: 3px;
+  color: #ffcc00;
+  font-family: "Protest Strike", sans-serif;
+  margin-bottom: 0.5rem; /* Adjust as necessary */
 }
 
 .header-subtitle {
-    font-size: 2rem; 
-    color: #ffffff; 
-    margin-top: 0; /* Try adjusting this if needed */
-    font-family: "Bungee", sans-serif;
+  font-size: 2rem;
+  color: #ffffff;
+  margin: 0; /* Set to 0 for consistent spacing */
+  font-family: "Bungee", sans-serif;
 }
 
-/*Pokedex Style*/
+/* Pokedex Style */
 .pokemon-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 20px; /* Space between cards */
+  background-color: rgba(95, 95, 95, 0.658); /* Transparent white background */
+  border-radius: 10px; /* Optional: rounded corners */
+  padding: 20px; /* Optional: padding for the grid */
+  animation: fadeIn 1s ease; /* Fade-in animation */
 }
 
 .pokemon-card {
-  display: flex; /* Use Flexbox */
-  flex-direction: column; /* Arrange children in a column */
-  justify-content: space-between; /* Space between children */
-  align-items: center; /* Center children horizontally */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
   padding: 10px; /* Padding inside the card */
   margin: 10px; /* Margin between cards */
   width: 150px; /* Fixed width */
@@ -57,7 +59,6 @@ header {
   overflow: hidden; /* Prevent overflow */
   background: linear-gradient(135deg, #ffffff, #f8f8f8); /* Background gradient */
   transition: transform 0.2s; /* Add transition for hover effect */
-
 }
 
 .pokemon-card:hover {
@@ -86,13 +87,13 @@ header {
   margin: 0 5px; /* Space between icons */
   cursor: pointer; /* Change cursor on hover */
   transition: transform 0.3s; /* Smooth effect on hover */
-  cursor: pointer;
 }
 
 .type-icon:hover {
   transform: scale(1.1); /* Slightly enlarge on hover */
 }
 
+/* Modal */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -113,86 +114,35 @@ header {
   max-width: 400px;
   text-align: left;
   position: relative;
-  transition: background 0.3s; 
+  transition: background 0.3s;
   color: white;
-  font-family: "Comfortaa",sans-serif;
-
+  font-family: "Comfortaa", sans-serif;
 }
 
-ul{
+ul {
   list-style-type: none;
 }
 
 /* Set background based on the type */
-.modal-content.normal {
-  background: linear-gradient(135deg, #faab7d, #df8028); /* Ice gradient */
-}
-.modal-content.fire {
-  background: linear-gradient(135deg, #F08030, #a50b0b); /* Fire gradient */
-}
-
-.modal-content.water {
-  background: linear-gradient(135deg, #6890F0, #024988); /* Water gradient */
-}
-
-.modal-content.grass {
-  background: linear-gradient(135deg, #78C850, #116906); /* Grass gradient */
-}
-
-.modal-content.electric {
-  background: linear-gradient(135deg, #F8D030, #8d7907); /* Electric gradient */
-}
-
-.modal-content.ice {
-  background: linear-gradient(135deg, #98D8D8, #0c8383); /* Ice gradient */
-}
-
-.modal-content.fighting {
-  background: linear-gradient(135deg, #C03028, #530304); /* Fighting gradient */
-}
-
-.modal-content.poison {
-  background: linear-gradient(135deg, #A040B0, #530f57); /* Poison gradient */
-}
-
-.modal-content.ground {
-  background: linear-gradient(135deg, #E0C068, #443b16); /* Ground gradient */
-}
-
-.modal-content.flying {
-  background: linear-gradient(135deg, #A8B0E8, #494a4e); /* Flying gradient */
-}
-
-.modal-content.psychic {
-  background: linear-gradient(135deg, #F85888, #55192b); /* Psychic gradient */
-}
-
-.modal-content.bug {
-  background: linear-gradient(135deg, #A8B82F, #2a3b0c); /* Bug gradient */
-}
-
-.modal-content.rock {
-  background: linear-gradient(135deg, #B8A138, #50420a); /* Rock gradient */
-}
-
-.modal-content.ghost {
-  background: linear-gradient(135deg, #705898, #322849); /* Ghost gradient */
-}
-
-.modal-content.dragon {
-  background: linear-gradient(135deg, #7038F8, #1c1c49); /* Dragon gradient */
-}
-
-.modal-content.dark {
-  background: linear-gradient(135deg, #705848, #000000); /* Dark gradient */
-}
-
-.modal-content.steel {
-  background: linear-gradient(135deg, #B8B8D0, #333333); /* Steel gradient */
-}
-
-.modal-content.fairy {
-  background: linear-gradient(135deg, #F0B0E0, #7b5183); /* Fairy gradient */
+.modal-content {
+  &.normal { background: linear-gradient(135deg, #faab7d, #df8028); } /* Normal gradient */
+  &.fire { background: linear-gradient(135deg, #f08030, #a50b0b); } /* Fire gradient */
+  &.water { background: linear-gradient(135deg, #6890f0, #024988); } /* Water gradient */
+  &.grass { background: linear-gradient(135deg, #78c850, #116906); } /* Grass gradient */
+  &.electric { background: linear-gradient(135deg, #f8d030, #8d7907); } /* Electric gradient */
+  &.ice { background: linear-gradient(135deg, #98d8d8, #0c8383); } /* Ice gradient */
+  &.fighting { background: linear-gradient(135deg, #c03028, #530304); } /* Fighting gradient */
+  &.poison { background: linear-gradient(135deg, #a040b0, #530f57); } /* Poison gradient */
+  &.ground { background: linear-gradient(135deg, #e0c068, #443b16); } /* Ground gradient */
+  &.flying { background: linear-gradient(135deg, #a8b0e8, #494a4e); } /* Flying gradient */
+  &.psychic { background: linear-gradient(135deg, #f85888, #55192b); } /* Psychic gradient */
+  &.bug { background: linear-gradient(135deg, #a8b82f, #2a3b0c); } /* Bug gradient */
+  &.rock { background: linear-gradient(135deg, #b8a138, #50420a); } /* Rock gradient */
+  &.ghost { background: linear-gradient(135deg, #705898, #322849); } /* Ghost gradient */
+  &.dragon { background: linear-gradient(135deg, #7038f8, #1c1c49); } /* Dragon gradient */
+  &.dark { background: linear-gradient(135deg, #705848, #000000); } /* Dark gradient */
+  &.steel { background: linear-gradient(135deg, #b8b8d0, #333333); } /* Steel gradient */
+  &.fairy { background: linear-gradient(135deg, #f0b0e0, #7b5183); } /* Fairy gradient */
 }
 
 .modal-close {
@@ -212,34 +162,53 @@ ul{
   align-items: center;
   justify-content: center;
   height: 100vh; /* Full viewport height */
+  background-color: white; /* Set background to white */
+  position: relative; /* Allow positioning of child elements */
+}
+
+.loading-text {
+  color: #333; /* Change this to the desired color */
+  font-size: 1.5rem; /* Adjust font size as necessary */
+  font-family: "Comfortaa", sans-serif; /* Match your chosen font */
+  margin-top: 20px; /* Adjust margin to position text below Pokéball */
 }
 
 .pokeball {
-  width: 50px; /* Size of loading sprite */
-  margin-bottom: 10px; /* Space below loading sprite */
+  width: 300px; /* Increase the size of the loading sprite */
+  position: absolute; /* Absolute positioning */
+  top: 50%; /* Center vertically */
+  left: 50%; /* Center horizontally */
+  transform: translate(-50%, -50%); /* Offset to truly center it */
 }
 
-/*Filter*/
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Filter */
 .filter-bar {
   display: flex;
-  justify-content: flex-start;
+  flex-wrap: wrap; /* Allows buttons to wrap to the next line */
+  justify-content: center; /* Center the buttons */
   margin-bottom: 20px;
-  background-color: rgba(255, 255, 255, 0.8); /* Light background for the filter bar */
-  padding: 20px;
-  border-radius: 50px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .filter-button {
-  margin-right: 10px;
-  padding: 8px 12px;
-  border: 1px solid rgb(255, 255, 255);
-  border-radius: 20px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: background-color 0.3s, transform 0.2s;
-  font-family: "Comfortaa",sans-serif;
-  color: white;
+  background-color: #000000; /* Default background */
+  border: 1px solid white; /* No border */
+  color: #ffffff; /* Text color */
+  padding: 10px 15px; /* Padding for buttons */
+  margin: 5px; /* Space between buttons */
+  border-radius: 50px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  font-size: 16px; /* Base font size */
+  transition: background-color 0.3s, color 0.3s; /* Smooth transition for hover effect */
 }
 
 .filter-button:hover {
@@ -247,6 +216,35 @@ ul{
 }
 
 .filter-button.active {
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Glow effect for active button */
-  transform: scale(1.1); /* Slightly enlarge active button */
+  background-color: #f5f5f5; /* Active button color */
+  color: #000000b0; /* Active text color */
+  border-color: #000000b7;
 }
+
+.region-dropdown {
+  position: absolute;
+  top: 20px; /* Distance from the top of the screen */
+  right: 20px; /* Distance from the right of the screen */
+  z-index: 1; /* Ensures it appears above other elements */
+}
+
+.dropdown-select {
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 2px solid #ccc; /* Light gray border */
+  background-color: #fff; /* White background */
+  font-size: 16px;
+  cursor: pointer;
+  transition: border 0.3s ease;
+}
+
+.dropdown-select:hover {
+  border-color: #a8a8a8; /* Darker border on hover */
+}
+
+.dropdown-select:focus {
+  outline: none;
+  border-color: #007bff; /* Blue border on focus */
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Blue shadow on focus */
+}
+
