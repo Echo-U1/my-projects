@@ -1,7 +1,11 @@
-import React from 'react';
+export default function Footer(){
+  
+  return(
+<footer>
+ 
+  <p>&copy; {new Date().getFullYear()} My Pokédex Website || Crafted by: Yuwan Cayso</p>
+</footer>
 
-const Footer = () => {
-  return <footer>This is the Footer component.</footer>; // Simple placeholder content
-};
+  )
+}
 
-export default Footer;

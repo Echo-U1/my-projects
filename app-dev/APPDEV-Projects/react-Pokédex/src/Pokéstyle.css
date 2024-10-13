@@ -15,7 +15,15 @@ header {
   border-radius: 250px 250px 20px 20px; /* Top-left and top-right rounded corners */
   padding: 10px 30px; /* Top/bottom padding and left/right margins */
   margin: 0 90px 20px;
- 
+}
+
+footer {
+  text-align: center;
+  background-color: #ffffff;
+  border-radius: 20px 20px 250px 250px; /* Top-left and top-right rounded corners */
+  padding: 30px 30px; /* Top/bottom padding and left/right margins */
+  margin: 20px 90px 0px 90px;
+  font-family: "Comfortaa", sans-serif;
 }
 
 .header-title {
@@ -30,7 +38,7 @@ header {
   font-size: 2rem;
   color: #03a6cf;
   font-weight: lighter;
-  margin: -50px 0 0px 0px ; /* Set to 0 for consistent spacing */
+  margin: -50px 0 0px 0px; /* Set to 0 for consistent spacing */
   font-family: "Bungee", sans-serif;
 }
 
@@ -58,7 +66,11 @@ header {
   border-radius: 10px; /* Rounded corners */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow effect */
   overflow: hidden; /* Prevent overflow */
-  background: linear-gradient(135deg, #ffffff, #f8f8f8); /* Background gradient */
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #f8f8f8
+  ); /* Background gradient */
   transition: transform 0.2s; /* Add transition for hover effect */
 }
 
@@ -68,18 +80,28 @@ header {
 
 .pokemon-image {
   margin-top: 40px;
+  animation: fadeIn 5s;
+}
+
+.pokemon-id {
+  font-size: 0.9rem;
+  font-weight: bolder;
+  color: #555;
+  font-family: "Comfortaa", sans-serif;
 }
 
 .pokemon-name {
   font-size: 19px;
   color: #ffffff;
   font-family: "Comfortaa", sans-serif;
+  animation: slideIn 1s ease;
 }
 
 .types-container {
   display: flex;
   justify-content: center;
   margin-top: 10px;
+  align-items: center;
 }
 
 .type-icon {
@@ -88,6 +110,8 @@ header {
   margin: 0 5px; /* Space between icons */
   cursor: pointer; /* Change cursor on hover */
   transition: transform 0.3s; /* Smooth effect on hover */
+  animation: fadeIn 5s ease;
+  align-self: center;
 }
 
 .type-icon:hover {
@@ -126,24 +150,60 @@ ul {
 
 /* Set background based on the type */
 .modal-content {
-  &.normal { background: linear-gradient(135deg, #faab7d, #df8028); } /* Normal gradient */
-  &.fire { background: linear-gradient(135deg, #f08030, #a50b0b); } /* Fire gradient */
-  &.water { background: linear-gradient(135deg, #6890f0, #024988); } /* Water gradient */
-  &.grass { background: linear-gradient(135deg, #78c850, #116906); } /* Grass gradient */
-  &.electric { background: linear-gradient(135deg, #f8d030, #8d7907); } /* Electric gradient */
-  &.ice { background: linear-gradient(135deg, #98d8d8, #0c8383); } /* Ice gradient */
-  &.fighting { background: linear-gradient(135deg, #c03028, #530304); } /* Fighting gradient */
-  &.poison { background: linear-gradient(135deg, #a040b0, #530f57); } /* Poison gradient */
-  &.ground { background: linear-gradient(135deg, #e0c068, #443b16); } /* Ground gradient */
-  &.flying { background: linear-gradient(135deg, #a8b0e8, #494a4e); } /* Flying gradient */
-  &.psychic { background: linear-gradient(135deg, #f85888, #55192b); } /* Psychic gradient */
-  &.bug { background: linear-gradient(135deg, #a8b82f, #2a3b0c); } /* Bug gradient */
-  &.rock { background: linear-gradient(135deg, #b8a138, #50420a); } /* Rock gradient */
-  &.ghost { background: linear-gradient(135deg, #705898, #322849); } /* Ghost gradient */
-  &.dragon { background: linear-gradient(135deg, #7038f8, #1c1c49); } /* Dragon gradient */
-  &.dark { background: linear-gradient(135deg, #705848, #000000); } /* Dark gradient */
-  &.steel { background: linear-gradient(135deg, #b8b8d0, #333333); } /* Steel gradient */
-  &.fairy { background: linear-gradient(135deg, #f0b0e0, #7b5183); } /* Fairy gradient */
+  &.normal {
+    background: linear-gradient(135deg, #faab7d, #df8028);
+  } /* Normal gradient */
+  &.fire {
+    background: linear-gradient(135deg, #f08030, #a50b0b);
+  } /* Fire gradient */
+  &.water {
+    background: linear-gradient(135deg, #6890f0, #024988);
+  } /* Water gradient */
+  &.grass {
+    background: linear-gradient(135deg, #78c850, #116906);
+  } /* Grass gradient */
+  &.electric {
+    background: linear-gradient(135deg, #f8d030, #8d7907);
+  } /* Electric gradient */
+  &.ice {
+    background: linear-gradient(135deg, #98d8d8, #0c8383);
+  } /* Ice gradient */
+  &.fighting {
+    background: linear-gradient(135deg, #c03028, #530304);
+  } /* Fighting gradient */
+  &.poison {
+    background: linear-gradient(135deg, #a040b0, #530f57);
+  } /* Poison gradient */
+  &.ground {
+    background: linear-gradient(135deg, #e0c068, #443b16);
+  } /* Ground gradient */
+  &.flying {
+    background: linear-gradient(135deg, #a8b0e8, #494a4e);
+  } /* Flying gradient */
+  &.psychic {
+    background: linear-gradient(135deg, #f85888, #55192b);
+  } /* Psychic gradient */
+  &.bug {
+    background: linear-gradient(135deg, #a8b82f, #2a3b0c);
+  } /* Bug gradient */
+  &.rock {
+    background: linear-gradient(135deg, #b8a138, #50420a);
+  } /* Rock gradient */
+  &.ghost {
+    background: linear-gradient(135deg, #705898, #322849);
+  } /* Ghost gradient */
+  &.dragon {
+    background: linear-gradient(135deg, #7038f8, #1c1c49);
+  } /* Dragon gradient */
+  &.dark {
+    background: linear-gradient(135deg, #705848, #000000);
+  } /* Dark gradient */
+  &.steel {
+    background: linear-gradient(135deg, #b8b8d0, #333333);
+  } /* Steel gradient */
+  &.fairy {
+    background: linear-gradient(135deg, #f0b0e0, #7b5183);
+  } /* Fairy gradient */
 }
 
 .modal-close {
@@ -154,7 +214,7 @@ ul {
   background: none; /* No background */
   border: none; /* No border */
   cursor: pointer; /* Pointer cursor */
-  color: #333; /* Close button color */
+  color: #ffffff; /* Close button color */
 }
 
 .loading-screen {
@@ -184,14 +244,42 @@ ul {
   transform: translate(-50%, -50%); /* Offset to truly center it */
 }
 
-@keyframes fadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-10px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(10px);
+  }
 }
 
 /* Filter */
@@ -203,6 +291,7 @@ ul {
 }
 
 .filter-button {
+  font-family: "Comfortaa", sans-serif;
   background-color: #000000; /* Default background */
   border: 1px solid white; /* No border */
   color: #ffffff; /* Text color */
@@ -210,7 +299,7 @@ ul {
   margin: 5px; /* Space between buttons */
   border-radius: 50px; /* Rounded corners */
   cursor: pointer; /* Pointer cursor on hover */
-  font-size: 16px; /* Base font size */
+  font-size: 14px; /* Base font size */
   transition: background-color 0.3s, color 0.3s; /* Smooth transition for hover effect */
 }
 
@@ -224,30 +313,144 @@ ul {
   border-color: #000000b7;
 }
 
-.region-dropdown {
-  position: absolute;
-  top: 20px; /* Distance from the top of the screen */
-  right: 20px; /* Distance from the right of the screen */
-  z-index: 1; /* Ensures it appears above other elements */
-}
-
-.dropdown-select {
-  padding: 8px 12px;
-  border-radius: 5px;
-  border: 2px solid #ccc; /* Light gray border */
-  background-color: #fff; /* White background */
-  font-size: 16px;
+.pokeball-icon {
+  width: 50px; /* Adjust size as needed */
+  height: auto;
+  margin-right: 8px; /* Space between icon and button */
+  align-self: center;
   cursor: pointer;
-  transition: border 0.3s ease;
 }
 
-.dropdown-select:hover {
-  border-color: #a8a8a8; /* Darker border on hover */
+.search-container {
+  display: flex;
+  align-items: center;
+  margin-left: 10px; /* Space between Pokéball and search bar */
 }
 
-.dropdown-select:focus {
-  outline: none;
-  border-color: #007bff; /* Blue border on focus */
-  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Blue shadow on focus */
+.search-input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 60px;
+  margin-right: 5px; /* Space between input and button */
+  animation: slideIn 0.1s ease;
+  font-family: "Comfortaa", sans-serif;
 }
 
+.search-button {
+  padding: 8px 12px;
+  background-color: #c42626; /* Match the theme color */
+  color: white;
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+  font-family: "Comfortaa", sans-serif;
+  animation: slideIn 0.1s ease;
+  margin-right: 50px;
+}
+
+.search-button:hover {
+  background-color: #da3434; /* Darker shade on hover */
+  border: 1px solid #ffffff;
+}
+
+.pokemon-info-container {
+  display: flex; /* Use flexbox */
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically, if needed */
+  margin-top: 20px; /* Space above the output card */
+  margin-bottom: 15px;
+}
+
+.pokemon-info {
+  background-image: url("https://i.pinimg.com/236x/7e/be/3b/7ebe3b82f901065488120533f1f85b67.jpg?nii=t");
+  background-size: cover; /* Cover the entire area */
+  padding: 20px; /* Padding inside the card */
+  border-radius: 10px; /* Rounded corners */
+  color: white; /* Text color */
+  text-align: center; /* Center text */
+  font-family: "Comfortaa", sans-serif;
+}
+
+.pokemon {
+  width: 150px; /* Adjust size as needed */
+  height: 150px; /* Adjust size as needed */
+  margin-bottom: 10px;
+}
+
+.stats {
+  background-color: #00000075;
+  padding: 10px;
+  margin-left: 30px;
+  margin-right: 30px;
+  border-radius: 50px;
+}
+
+.type-container {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  justify-content: center; /* Center badges */
+}
+
+.type-badge {
+  border-radius: 50px;
+  padding: 10px 10px;
+  margin: 5px;
+  font-weight: bold;
+  color: white; /* Text color for type badges */
+}
+
+.type-fire {
+  background-color: #f08030;
+}
+.type-water {
+  background-color: #6890f0;
+}
+.type-grass {
+  background-color: #78c850;
+}
+.type-electric {
+  background-color: #f8d030;
+}
+.type-ice {
+  background-color: #98d8d8;
+}
+.type-fighting {
+  background-color: #c03028;
+}
+.type-poison {
+  background-color: #a040a0;
+}
+.type-ground {
+  background-color: #e0c068;
+}
+.type-flying {
+  background-color: #a890f0;
+}
+.type-psychic {
+  background-color: #f85888;
+}
+.type-bug {
+  background-color: #a8b820;
+}
+.type-rock {
+  background-color: #b8a038;
+}
+.type-ghost {
+  background-color: #705898;
+}
+.type-dragon {
+  background-color: #7038f8;
+}
+.type-dark {
+  background-color: #705848;
+}
+.type-steel {
+  background-color: #b8b8d0;
+}
+.type-fairy {
+  background-color: #f0b6f0;
+}
+.type-normal {
+  background-color: #a8a878;
+}
