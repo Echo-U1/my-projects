@@ -166,6 +166,9 @@ const Pokédex = () => {
   const [showSearch, setShowSearch] = useState(false);
   const [searchTerm, setSearchTerm] = useState(""); // State for search input
   const [searchedPokemon, setSearchedPokemon] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 28;
+
 
   // Fetch Pokémon Data Up to the Unova Region
   useEffect(() => {
@@ -191,6 +194,36 @@ const Pokédex = () => {
     fetchAllPokemon();
   }, []);
 
+
+  // Update filteredPokemon whenever activeType or activeRegion changes
+  useEffect(() => {
+    filterPokemon(activeType, activeRegion);
+    setCurrentPage(1); // Reset to the first page when filters change
+  }, [activeType, activeRegion]);
+
+  // Calculate the Pokémon to display for the current page
+  const indexOfLastPokemon = currentPage * itemsPerPage;
+  const indexOfFirstPokemon = indexOfLastPokemon - itemsPerPage;
+  const currentPokemon = filteredPokemon.slice(
+    indexOfFirstPokemon,
+    indexOfLastPokemon
+  );
+
+   // Pagination Controls
+   const totalPages = Math.ceil(filteredPokemon.length / itemsPerPage);
+
+   const handleNextPage = () => {
+     if (currentPage < totalPages) {
+       setCurrentPage((prevPage) => prevPage + 1);
+     }
+   };
+ 
+   const handlePrevPage = () => {
+     if (currentPage > 1) {
+       setCurrentPage((prevPage) => prevPage - 1);
+     }
+   };
+
   const toggleSearch = () => {
     setShowSearch(!showSearch);
   };
@@ -205,7 +238,13 @@ const Pokédex = () => {
       );
       if (response.ok) {
         const data = await response.json();
-        setSearchedPokemon(data); // Set the searched Pokémon data
+
+        // Check if the Pokémon's ID is within the allowed range (1-649)
+        if (data.id > 649) {
+          setSearchedPokemon(null); // Reset if Pokémon is beyond the Unova region
+        } else {
+          setSearchedPokemon(data); // Set the searched Pokémon data
+        }
       } else {
         setSearchedPokemon(null); // Reset if not found
       }
@@ -281,6 +320,7 @@ const Pokédex = () => {
           </div>
         ) : (
           <>
+
             {/* Filter Bar for Region Selection */}
             <div className="filter-bar">
               {/* Pokéball Icon */}
@@ -428,8 +468,8 @@ const Pokédex = () => {
             </div>
             {/* Pokémon Grid Display */}
             <div className="pokemon-grid">
-              {filteredPokemon.length > 0 ? (
-                filteredPokemon.map((pokemon) => {
+              {currentPokemon.length > 0 ? (
+                currentPokemon.map((pokemon) => {
                   const primaryType = pokemon.types[0].type.name;
                   const typeColor = typeColors[primaryType] || "#FFFFFF";
 
@@ -482,6 +522,22 @@ const Pokédex = () => {
               ) : (
                 <p>No Pokémon found in the {selectedRegion} region.</p>
               )}
+            </div>
+
+            {/* Pagination Controls */}
+            <div className="pagination-controls">
+              <button onClick={handlePrevPage} disabled={currentPage === 1}>
+                Previous
+              </button>
+              <span>
+                Page {currentPage} of {totalPages}
+              </span>
+              <button
+                onClick={handleNextPage}
+                disabled={currentPage === totalPages}
+              >
+                Next
+              </button>
             </div>
 
             {/* Modal for Type Descriptions */}
