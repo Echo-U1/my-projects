@@ -44,15 +44,22 @@ const Modal = ({ type, onClose }) => {
   return (
     <div className="modal-overlay">
       <div className={`modal-content ${type}`}>
-        <button className="modal-close" onClick={onClose}>&times;</button>
-        <h2>{`${type.charAt(0).toUpperCase()}${type.slice(1)} Type`}</h2>
+        <button className="modal-close" onClick={onClose}>
+          &times;
+        </button>
+
+        <h2>{type.charAt(0).toUpperCase() + type.slice(1)} Type</h2>
         <p>{description}</p>
         <h4>Counters:</h4>
         <ul>
-          {counters.map(counter => (
+          {counters.map((counter) => (
             <li key={counter}>
-              <img src={typeIconUrls[counter]} alt={counter} className="type-icon" />
-              {`${counter.charAt(0).toUpperCase()}${counter.slice(1)}`}
+              <img
+                src={typeIconUrls[counter]}
+                alt={counter}
+                className="type-icon"
+              />
+              {counter.charAt(0).toUpperCase() + counter.slice(1)}
             </li>
           ))}
         </ul>
@@ -76,6 +83,7 @@ const Pokédex = () => {
   const [searchInputValue, setSearchInputValue] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const maxPokemonId = 649; // Set the max Pokémon ID limit
   const itemsPerPage = 28;
 
   // Fetch Pokémon Data Up to the Unova Region
@@ -243,7 +251,7 @@ const Pokédex = () => {
                   type="text"
                   value={searchInputValue}
                   onChange={(e) => setSearchInputValue(e.target.value)}
-                  placeholder="Enter Pokémon ID or Name"
+                  placeholder="Enter ID or Name"
                   className="search-input"
                 />
                 <button type="submit" className="search-button">Search</button>
@@ -340,7 +348,6 @@ const Pokédex = () => {
     </div>
   );
 }
-
   Pokédex.propTypes = {
     allPokemon: PropTypes.array,
     loading: PropTypes.bool,
@@ -350,6 +357,6 @@ const Pokédex = () => {
     activeRegion: PropTypes.string,
     modalOpen: PropTypes.bool,
   };
-  
+
   export default Pokédex;
   
