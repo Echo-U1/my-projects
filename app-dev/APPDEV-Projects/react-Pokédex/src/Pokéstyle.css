@@ -79,7 +79,7 @@ footer {
 
 .pokemon-image {
   margin-top: 40px;
-  animation: fadeIn 5s;
+  animation: fadeIn 5s ease;
 }
 
 .pokemon-id, .pokemon-name {
@@ -93,7 +93,7 @@ footer {
 }
 
 .pokemon-name {
-  font-size: 19px;
+  font-size: 13px;
   color: #ffffff;
   animation: fadeIn 1s ease;
 }
@@ -266,7 +266,7 @@ ul{
 
 /* General app container */
 .app-container {
-  margin: 0 45px 20px 45px;
+  margin: 0 90px 20px 90px;
   position: relative;
   overflow: hidden;
 }

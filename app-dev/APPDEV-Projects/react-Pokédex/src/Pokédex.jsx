@@ -3,123 +3,37 @@ import PropTypes from "prop-types";
 
 // Type Colors and Icons
 const typeColors = {
-  fire: "#F08030",
-  water: "#6890F0",
-  grass: "#78C850",
-  electric: "#F8D030",
-  ice: "#98D8D8",
-  fighting: "#C03028",
-  poison: "#A040A0",
-  ground: "#E0C068",
-  flying: "#A98FF3",
-  psychic: "#F85888",
-  bug: "#A8B820",
-  rock: "#B8A038",
-  ghost: "#705898",
-  dragon: "#7038F8",
-  dark: "#705848",
-  steel: "#B8B8D0",
-  fairy: "#F0B6BC",
-  normal: "#A8A878",
+  fire: "#F08030", water: "#6890F0", grass: "#78C850", electric: "#F8D030",
+  ice: "#98D8D8", fighting: "#C03028", poison: "#A040A0", ground: "#E0C068",
+  flying: "#A98FF3", psychic: "#F85888", bug: "#A8B820", rock: "#B8A038",
+  ghost: "#705898", dragon: "#7038F8", dark: "#705848", steel: "#B8B8D0",
+  fairy: "#F0B6BC", normal: "#A8A878",
 };
 
 const typeIconUrls = Object.fromEntries(
-  Object.keys(typeColors).map((type) => [
-    type,
-    `https://raw.githubusercontent.com/duiker101/pokemon-type-svg-icons/master/icons/${type}.svg`,
-  ])
+  Object.keys(typeColors).map(type => [type, `https://raw.githubusercontent.com/duiker101/pokemon-type-svg-icons/master/icons/${type}.svg`])
 );
 
 // Type Descriptions
 const typeDescriptions = {
-  fire: {
-    description:
-      "Fire-type Pokémon are strong against Bug, Steel, Grass, and Ice types",
-    counters: ["water", "rock", "ground"],
-  },
-  water: {
-    description:
-      "Water-type Pokémon are strong against Fire, Ground, and Rock types.",
-    counters: ["electric", "grass"],
-  },
-  grass: {
-    description:
-      "Grass-type Pokémon are strong against Water, Ground, and Rock types.",
-    counters: ["fire", "ice", "flying", "bug"],
-  },
-  electric: {
-    description:
-      "Electric-type Pokémon are strong against Water and Flying types.",
-    counters: ["ground"],
-  },
-  ice: {
-    description:
-      "Ice-type Pokémon are strong against Dragon, Flying, Grass, and Ground types.",
-    counters: ["fire", "steel", "rock", "fighting"],
-  },
-  fighting: {
-    description:
-      "Fighting-type Pokémon are strong against Normal, Ice, Rock, Dark, and Steel types.",
-    counters: ["psychic", "fairy"],
-  },
-  poison: {
-    description:
-      "Poison-type Pokémon are strong against Grass and Fairy types.",
-    counters: ["ground", "psychic"],
-  },
-  ground: {
-    description:
-      "Ground-type Pokémon are strong against Fire, Electric, Poison, Rock, and Steel types.",
-    counters: ["water", "grass", "ice"],
-  },
-  flying: {
-    description:
-      "Flying-type Pokémon are strong against Grass, Fighting, and Bug types.",
-    counters: ["electric", "rock", "ice"],
-  },
-  psychic: {
-    description:
-      "Psychic-type Pokémon are strong against Fighting and Poison types.",
-    counters: ["bug", "ghost", "dark"],
-  },
-  bug: {
-    description:
-      "Bug-type Pokémon are strong against Grass, Psychic, and Dark types.",
-    counters: ["fire", "flying", "rock"],
-  },
-  rock: {
-    description:
-      "Rock-type Pokémon are strong against Fire, Flying, Bug, and Ice types.",
-    counters: ["water", "grass", "ground", "steel"],
-  },
-  ghost: {
-    description:
-      "Ghost-type Pokémon are strong against Psychic and Ghost types.",
-    counters: ["dark", "ghost"],
-  },
-  dragon: {
-    description: "Dragon-type Pokémon are strong against Dragon types.",
-    counters: ["ice", "fairy", "dragon"],
-  },
-  dark: {
-    description:
-      "Dark-type Pokémon are strong against Psychic and Ghost types.",
-    counters: ["fighting", "bug", "fairy"],
-  },
-  steel: {
-    description:
-      "Steel-type Pokémon are strong against Rock, Ice, and Fairy types.",
-    counters: ["fire", "fighting", "ground"],
-  },
-  fairy: {
-    description:
-      "Fairy-type Pokémon are strong against Fighting, Dragon, and Dark types.",
-    counters: ["steel", "poison"],
-  },
-  normal: {
-    description: "Normal-type Pokémon have no special strengths.",
-    counters: ["fighting"],
-  },
+  fire: { description: "Fire-type Pokémon are strong against Bug, Steel, Grass, and Ice types", counters: ["water", "rock", "ground"] },
+  water: { description: "Water-type Pokémon are strong against Fire, Ground, and Rock types.", counters: ["electric", "grass"] },
+  grass: { description: "Grass-type Pokémon are strong against Water, Ground, and Rock types.", counters: ["fire", "ice", "flying", "bug"] },
+  electric: { description: "Electric-type Pokémon are strong against Water and Flying types.", counters: ["ground"] },
+  ice: { description: "Ice-type Pokémon are strong against Dragon, Flying, Grass, and Ground types.", counters: ["fire", "steel", "rock", "fighting"] },
+  fighting: { description: "Fighting-type Pokémon are strong against Normal, Ice, Rock, Dark, and Steel types.", counters: ["psychic", "fairy"] },
+  poison: { description: "Poison-type Pokémon are strong against Grass and Fairy types.", counters: ["ground", "psychic"] },
+  ground: { description: "Ground-type Pokémon are strong against Fire, Electric, Poison, Rock, and Steel types.", counters: ["water", "grass", "ice"] },
+  flying: { description: "Flying-type Pokémon are strong against Grass, Fighting, and Bug types.", counters: ["electric", "rock", "ice"] },
+  psychic: { description: "Psychic-type Pokémon are strong against Fighting and Poison types.", counters: ["bug", "ghost", "dark"] },
+  bug: { description: "Bug-type Pokémon are strong against Grass, Psychic, and Dark types.", counters: ["fire", "flying", "rock"] },
+  rock: { description: "Rock-type Pokémon are strong against Fire, Flying, Bug, and Ice types.", counters: ["water", "grass", "ground", "steel"] },
+  ghost: { description: "Ghost-type Pokémon are strong against Psychic and Ghost types.", counters: ["dark", "ghost"] },
+  dragon: { description: "Dragon-type Pokémon are strong against Dragon types.", counters: ["ice", "fairy", "dragon"] },
+  dark: { description: "Dark-type Pokémon are strong against Psychic and Ghost types.", counters: ["fighting", "bug", "fairy"] },
+  steel: { description: "Steel-type Pokémon are strong against Rock, Ice, and Fairy types.", counters: ["fire", "fighting", "ground"] },
+  fairy: { description: "Fairy-type Pokémon are strong against Fighting, Dragon, and Dark types.", counters: ["steel", "poison"] },
+  normal: { description: "Normal-type Pokémon have no special strengths.", counters: ["fighting"] },
 };
 
 // Modal Component for Type Descriptions
@@ -130,22 +44,15 @@ const Modal = ({ type, onClose }) => {
   return (
     <div className="modal-overlay">
       <div className={`modal-content ${type}`}>
-        <button className="modal-close" onClick={onClose}>
-          &times;
-        </button>
-
-        <h2>{type.charAt(0).toUpperCase() + type.slice(1)} Type</h2>
+        <button className="modal-close" onClick={onClose}>&times;</button>
+        <h2>{`${type.charAt(0).toUpperCase()}${type.slice(1)} Type`}</h2>
         <p>{description}</p>
         <h4>Counters:</h4>
         <ul>
-          {counters.map((counter) => (
+          {counters.map(counter => (
             <li key={counter}>
-              <img
-                src={typeIconUrls[counter]}
-                alt={counter}
-                className="type-icon"
-              />
-              {counter.charAt(0).toUpperCase() + counter.slice(1)}
+              <img src={typeIconUrls[counter]} alt={counter} className="type-icon" />
+              {`${counter.charAt(0).toUpperCase()}${counter.slice(1)}`}
             </li>
           ))}
         </ul>
@@ -169,7 +76,6 @@ const Pokédex = () => {
   const [searchInputValue, setSearchInputValue] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const maxPokemonId = 649; // Set the max Pokémon ID limit
   const itemsPerPage = 28;
 
   // Fetch Pokémon Data Up to the Unova Region
@@ -312,225 +218,138 @@ const Pokédex = () => {
   return (
     <div className="app-container">
       <div className="background-overlay" />
-      <div className="app-container">
-        {loading ? (
-          <div className="loading-screen">
+      {loading ? (
+        <div className="loading-screen">
+          <img
+            src="https://fc03.deviantart.net/fs70/f/2013/019/b/6/pokeball_by_zel_duh-d5s04qj.gif"
+            alt="Loading..."
+            className="pokeball"
+          />
+          <p className="loading-text">Loading, please wait...</p>
+        </div>
+      ) : (
+        <>
+          {/* Filter Bar */}
+          <div className="filter-bar">
             <img
-              src="https://fc03.deviantart.net/fs70/f/2013/019/b/6/pokeball_by_zel_duh-d5s04qj.gif"
-              alt="Loading..."
-              className="pokeball"
+              src="https://www.freeiconspng.com/thumbs/pokeball-png/free-pokeball-download-3.png"
+              alt="Region Icon"
+              className="pokeball-icon"
+              onClick={toggleSearch}
             />
-            <p className="loading-text">Loading, please wait...</p>
+            {showSearch && (
+              <form onSubmit={handleSearch} className="search-container">
+                <input
+                  type="text"
+                  value={searchInputValue}
+                  onChange={(e) => setSearchInputValue(e.target.value)}
+                  placeholder="Enter Pokémon ID or Name"
+                  className="search-input"
+                />
+                <button type="submit" className="search-button">Search</button>
+              </form>
+            )}
+            {["all", "kanto", "johto", "hoenn", "sinnoh", "unova"].map((region) => (
+              <button
+                key={region}
+                onClick={() => handleRegionFilter(region)}
+                className={`filter-button ${activeRegion === region ? "active" : ""}`}
+              >
+                {region.charAt(0).toUpperCase() + region.slice(1)}
+              </button>
+            ))}
           </div>
-        ) : (
-          <>
-            {/* Filter Bar for Region and Type Selection */}
-            <div className="filter-bar">
-              <img
-                src="https://www.freeiconspng.com/thumbs/pokeball-png/free-pokeball-download-3.png"
-                alt="Region Icon"
-                className="pokeball-icon"
-                onClick={toggleSearch}
-              />
-              {showSearch && (
-                <form onSubmit={handleSearch} className="search-container">
-                  {" "}
-                  {/* Add class here */}
-                  <input
-                    type="text"
-                    value={searchInputValue}
-                    onChange={(e) => setSearchInputValue(e.target.value)}
-                    placeholder="Enter Pokémon ID or Name"
-                    className="search-input" // Add class for styling
-                  />
-                  <button type="submit" className="search-button">
-                    Search
-                  </button>{" "}
-                  {/* Add class for styling */}
-                </form>
-              )}
-
-              {["all", "kanto", "johto", "hoenn", "sinnoh", "unova"].map(
-                (region) => (
-                  <button
-                    key={region}
-                    onClick={() => handleRegionFilter(region)}
-                    className={`filter-button ${
-                      activeRegion === region ? "active" : ""
-                    }`}
-                  >
-                    {region.charAt(0).toUpperCase() + region.slice(1) ||
-                      "All Regions"}
-                  </button>
-                )
-              )}
+  
+          {/* Display searched Pokémon */}
+          {hasSearched && searchedPokemon ? (
+            <div className="pokemon-info-container">
+              <button className="nav-button left-arrow" onClick={() => fetchPokemon(searchedPokemon.id - 1)} disabled={searchedPokemon.id === 1}>&lt;</button>
+              <div className="pokemon-info">
+                <h2>{searchedPokemon.name.charAt(0).toUpperCase() + searchedPokemon.name.slice(1)} (ID: {searchedPokemon.id})</h2>
+                <img
+                  src={searchedPokemon.sprites.versions["generation-v"]["black-white"].animated.front_default}
+                  alt={searchedPokemon.name}
+                  className="pokemon"
+                />
+                <div className="type-container">
+                  {searchedPokemon.types.map((type) => (
+                    <span key={type.type.name} className={`type-badge type-${type.type.name}`}>
+                      {type.type.name.charAt(0).toUpperCase() + type.type.name.slice(1)}
+                    </span>
+                  ))}
+                </div>
+                <p className="stats">Height: {(searchedPokemon.height / 10).toFixed(1)} m</p>
+                <p className="stats">Weight: {(searchedPokemon.weight / 10).toFixed(1)} kg</p>
+              </div>
+              <button className="nav-button right-arrow" onClick={() => fetchPokemon(searchedPokemon.id + 1)} disabled={searchedPokemon.id === maxPokemonId}>&gt;</button>
             </div>
-
-            {/* Display searched Pokémon */}
-            {hasSearched && searchedPokemon ? (
-              <div className="pokemon-info-container">
-                <button
-                  className="nav-button left-arrow"
-                  onClick={() => fetchPokemon(searchedPokemon.id - 1)}
-                  disabled={searchedPokemon.id === 1}
-                >
-                  &lt; {/* Left arrow */}
-                </button>
-
-                <div className="pokemon-info">
-                  <h2>
-                    {searchedPokemon.name.charAt(0).toUpperCase() +
-                      searchedPokemon.name.slice(1)}{" "}
-                    (ID: {searchedPokemon.id})
-                  </h2>
-                  <img
-                    src={
-                      searchedPokemon.sprites.versions["generation-v"][
-                        "black-white"
-                      ].animated.front_default
-                    }
-                    alt={searchedPokemon.name}
-                    className="pokemon"
-                  />
-                  <div className="type-container">
-                    {searchedPokemon.types.map((type) => (
-                      <span
-                        key={type.type.name}
-                        className={`type-badge type-${type.type.name}`}
-                      >
-                        {type.type.name.charAt(0).toUpperCase() +
-                          type.type.name.slice(1)}
-                      </span>
+          ) : hasSearched ? (
+            <div className="nullInfo">
+              <img className="noResult" src="https://static.wikia.nocookie.net/video-game-championship-wrestling/images/1/12/Professor_Oak_Real.png" /> 
+              Pokémon does not exist.
+            </div>
+          ) : null}
+  
+          {/* Type Filter Bar */}
+          <div className="filter-bar">
+            <button onClick={() => handleTypeFilter("all")} className={`filter-button ${activeType === "all" ? "active" : ""}`}>All Types</button>
+            {Object.keys(typeColors).map((type) => (
+              <button key={type} onClick={() => handleTypeFilter(type)} className={`filter-button ${activeType === type ? "active" : ""}`} style={{ backgroundColor: typeColors[type] }}>
+                {type.charAt(0).toUpperCase() + type.slice(1)}
+              </button>
+            ))}
+          </div>
+  
+          {/* Pokémon Grid Display */}
+          <div className="pokemon-grid">
+            {currentPokemon.length > 0 ? (
+              currentPokemon.map((pokemon) => (
+                <div className="pokemon-card" key={pokemon.id} style={{
+                  background: `linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5))`,
+                  color: "#FFFFFF",
+                  border: `1px solid ${typeColors[pokemon.types[0].type.name] || "#FFFFFF"}`,
+                  borderRadius: "15px", padding: "10px",
+                }}>
+                  <div className="pokemon-id">#{pokemon.id}</div>
+                  <h3 className="pokemon-name">{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</h3>
+                  <img src={pokemon.sprites.versions["generation-v"]["black-white"].animated.front_default} alt={pokemon.name} className="pokemon-sprite" />
+                  <div className="types-container">
+                    {pokemon.types.map((typeObj) => (
+                      <img key={typeObj.type.name} src={typeIconUrls[typeObj.type.name]} alt={typeObj.type.name} onClick={() => {
+                        setSelectedType(typeObj.type.name);
+                        setModalOpen(true);
+                      }} className="type-icon" />
                     ))}
                   </div>
-                  <p className="stats">
-                    Height: {(searchedPokemon.height / 10).toFixed(1)} m
-                  </p>
-                  <p className="stats">
-                    Weight: {(searchedPokemon.weight / 10).toFixed(1)} kg
-                  </p>
                 </div>
-
-                <button
-                  className="nav-button right-arrow"
-                  onClick={() => fetchPokemon(searchedPokemon.id + 1)}
-                  disabled={searchedPokemon.id === maxPokemonId}
-                >
-                  &gt; {/* Right arrow */}
-                </button>
-              </div>
-            ) : hasSearched ? (
-              <div className="nullInfo"> <img className="noResult" src="https://static.wikia.nocookie.net/video-game-championship-wrestling/images/1/12/Professor_Oak_Real.png" /> Pokémon does not exist.</div>
-            ) : null}
-
-            {/* Filter Bar for Type Selection */}
-            <div className="filter-bar">
-              <button
-                onClick={() => handleTypeFilter("all")}
-                className={`filter-button ${
-                  activeType === "all" ? "active" : ""
-                }`}
-              >
-                All Types
-              </button>
-              {Object.keys(typeColors).map((type) => (
-                <button
-                  key={type}
-                  onClick={() => handleTypeFilter(type)}
-                  className={`filter-button ${
-                    activeType === type ? "active" : ""
-                  }`}
-                  style={{ backgroundColor: typeColors[type] }}
-                >
-                  {type.charAt(0).toUpperCase() + type.slice(1)}
-                </button>
-              ))}
-            </div>
-
-            {/* Pokémon Grid Display */}
-            <div className="pokemon-grid">
-              {currentPokemon.length > 0 ? (
-                currentPokemon.map((pokemon) => (
-                  <div
-                    className="pokemon-card"
-                    key={pokemon.id}
-                    style={{
-                      background: `linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5))`,
-                      color: "#FFFFFF",
-                      border: `1px solid ${
-                        typeColors[pokemon.types[0].type.name] || "#FFFFFF"
-                      }`,
-                      borderRadius: "15px",
-                      padding: "10px",
-                    }}
-                  >
-                    <div className="pokemon-id">#{pokemon.id}</div>
-                    <h3 className="pokemon-name">
-                      {pokemon.name.charAt(0).toUpperCase() +
-                        pokemon.name.slice(1)}
-                    </h3>
-                    <img
-                      src={
-                        pokemon.sprites.versions["generation-v"]["black-white"]
-                          .animated.front_default
-                      }
-                      alt={pokemon.name}
-                      className="pokemon-sprite"
-                    />
-                    <div className="types-container">
-                      {pokemon.types.map((typeObj) => (
-                        <img
-                          key={typeObj.type.name}
-                          src={typeIconUrls[typeObj.type.name]}
-                          alt={typeObj.type.name}
-                          onClick={() => {
-                            setSelectedType(typeObj.type.name);
-                            setModalOpen(true);
-                          }}
-                          className="type-icon"
-                        />
-                      ))}
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <p>No Pokémon found in the {selectedRegion} region.</p>
-              )}
-            </div>
-
-            {/* Pagination Controls */}
-            <div className="pagination-controls">
-              <button onClick={handlePrevPage} disabled={currentPage === 1}>
-                Previous
-              </button>
-              <span>
-                Page {currentPage} of {totalPages}
-              </span>
-              <button
-                onClick={handleNextPage}
-                disabled={currentPage === totalPages}
-              >
-                Next
-              </button>
-            </div>
-
-            {/* Modal for Type Descriptions */}
-            <Modal type={selectedType} onClose={closeModal} />
-          </>
-        )}
-      </div>
+              ))
+            ) : <p>No Pokémon found in the {selectedRegion} region.</p>}
+          </div>
+  
+          {/* Pagination Controls */}
+          <div className="pagination-controls">
+            <button onClick={handlePrevPage} disabled={currentPage === 1}>Previous</button>
+            <span>Page {currentPage} of {totalPages}</span>
+            <button onClick={handleNextPage} disabled={currentPage === totalPages}>Next</button>
+          </div>
+  
+          {/* Modal for Type Descriptions */}
+          <Modal type={selectedType} onClose={closeModal} />
+        </>
+      )}
     </div>
   );
-};
+}
 
-Pokédex.propTypes = {
-  allPokemon: PropTypes.array,
-  loading: PropTypes.bool,
-  selectedType: PropTypes.string,
-  filteredPokemon: PropTypes.array,
-  activeType: PropTypes.string,
-  activeRegion: PropTypes.string,
-  modalOpen: PropTypes.bool,
-};
-
-export default Pokédex;
+  Pokédex.propTypes = {
+    allPokemon: PropTypes.array,
+    loading: PropTypes.bool,
+    selectedType: PropTypes.string,
+    filteredPokemon: PropTypes.array,
+    activeType: PropTypes.string,
+    activeRegion: PropTypes.string,
+    modalOpen: PropTypes.bool,
+  };
+  
+  export default Pokédex;
+  
