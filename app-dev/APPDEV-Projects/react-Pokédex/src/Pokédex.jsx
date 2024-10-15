@@ -166,17 +166,17 @@ const Pokédex = () => {
   const [showSearch, setShowSearch] = useState(false);
   const [searchTerm, setSearchTerm] = useState(""); // State for search input
   const [searchedPokemon, setSearchedPokemon] = useState(null);
+  const [searchInputValue, setSearchInputValue] = useState("");
+  const [hasSearched, setHasSearched] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const maxPokemonId = 649; // Set the max Pokémon ID limit
   const itemsPerPage = 28;
-
 
   // Fetch Pokémon Data Up to the Unova Region
   useEffect(() => {
     const fetchAllPokemon = async () => {
       try {
-        const response = await fetch(
-          "https://pokeapi.co/api/v2/pokemon?limit=649"
-        ); // Up to Unova
+        const response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=649");
         const data = await response.json();
         const allPokemonData = await Promise.all(
           data.results.map((pokemon) =>
@@ -194,7 +194,6 @@ const Pokédex = () => {
     fetchAllPokemon();
   }, []);
 
-
   // Update filteredPokemon whenever activeType or activeRegion changes
   useEffect(() => {
     filterPokemon(activeType, activeRegion);
@@ -209,70 +208,87 @@ const Pokédex = () => {
     indexOfLastPokemon
   );
 
-   // Pagination Controls
-   const totalPages = Math.ceil(filteredPokemon.length / itemsPerPage);
+  // Pagination Controls
+  const totalPages = Math.ceil(filteredPokemon.length / itemsPerPage);
 
-   const handleNextPage = () => {
-     if (currentPage < totalPages) {
-       setCurrentPage((prevPage) => prevPage + 1);
-     }
-   };
- 
-   const handlePrevPage = () => {
-     if (currentPage > 1) {
-       setCurrentPage((prevPage) => prevPage - 1);
-     }
-   };
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage((prevPage) => prevPage + 1);
+    }
+  };
 
+  const handlePrevPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage((prevPage) => prevPage - 1);
+    }
+  };
+
+  const fetchPokemon = (query) => {
+    fetch(`https://pokeapi.co/api/v2/pokemon/${query}`)
+      .then((response) => {
+        if (!response.ok) {
+          // Handle case when Pokémon is not found
+          setSearchedPokemon(null); // Set to null if Pokémon is not found
+          return;
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setSearchedPokemon(data);
+      })
+      .catch((error) => {
+        console.error("Error fetching Pokémon:", error);
+        setSearchedPokemon(null);
+      });
+  };
+
+  
+
+  const handleSearch = (event) => {
+    event.preventDefault(); // Prevent default form submission
+    setHasSearched(true); // Mark that a search has been attempted
+  
+    const query = searchInputValue.trim(); // Get the trimmed search input
+  
+    // Check if the input is a number (ID) or a name (string)
+    if (isNaN(query)) {
+      // If it's not a number, search by name
+      fetchPokemon(query.toLowerCase()); // Ensure case-insensitive search
+    } else {
+      const id = parseInt(query, 10); // Parse input to integer
+      if (id >= 1 && id <= 649) { // Check if ID is within limits (1 to 649)
+        fetchPokemon(id); // Search by ID
+      } else {
+        console.error("Invalid Pokémon ID"); // Log invalid ID
+        setSearchedPokemon(null); // Reset if ID is invalid
+      }
+    }
+  };
+  
   const toggleSearch = () => {
     setShowSearch(!showSearch);
   };
 
-  const handleSearch = async (event) => {
-    event.preventDefault(); // Prevent default form submission
-    if (!searchTerm) return; // If search term is empty, do nothing
-
-    try {
-      const response = await fetch(
-        `https://pokeapi.co/api/v2/pokemon/${searchTerm.toLowerCase()}`
-      );
-      if (response.ok) {
-        const data = await response.json();
-
-        // Check if the Pokémon's ID is within the allowed range (1-649)
-        if (data.id > 649) {
-          setSearchedPokemon(null); // Reset if Pokémon is beyond the Unova region
-        } else {
-          setSearchedPokemon(data); // Set the searched Pokémon data
-        }
-      } else {
-        setSearchedPokemon(null); // Reset if not found
-      }
-    } catch (error) {
-      console.error("Error fetching Pokémon:", error);
-      setSearchedPokemon(null); // Reset if error occurs
-    }
-  };
-
   // Handle Filtering for both Type and Region
-  const filterPokemon = (type, region) => {
-    setFilteredPokemon(
-      allPokemon.filter((pokemon) => {
-        const isRegionMatch =
-          region === "all" ||
-          (region === "kanto" && pokemon.id <= 151) ||
-          (region === "johto" && pokemon.id > 151 && pokemon.id <= 251) ||
-          (region === "hoenn" && pokemon.id > 251 && pokemon.id <= 386) ||
-          (region === "sinnoh" && pokemon.id > 386 && pokemon.id <= 493) ||
-          (region === "unova" && pokemon.id > 493 && pokemon.id <= 649);
+  const filterPokemon = () => {
+    const filtered = allPokemon.filter((pokemon) => {
+      const isRegionMatch =
+        activeRegion === "all" ||
+        (activeRegion === "kanto" && pokemon.id <= 151) ||
+        (activeRegion === "johto" && pokemon.id > 151 && pokemon.id <= 251) ||
+        (activeRegion === "hoenn" && pokemon.id > 251 && pokemon.id <= 386) ||
+        (activeRegion === "sinnoh" && pokemon.id > 386 && pokemon.id <= 493) ||
+        (activeRegion === "unova" && pokemon.id > 493 && pokemon.id <= 649);
 
-        const isTypeMatch =
-          type === "all" ||
-          pokemon.types.some((typeObj) => typeObj.type.name === type);
+      const isTypeMatch =
+        activeType === "all" ||
+        pokemon.types.some((typeObj) => typeObj.type.name === activeType);
 
-        return isRegionMatch && isTypeMatch;
-      })
-    );
+      return isRegionMatch && isTypeMatch;
+    });
+    
+    setFilteredPokemon(filtered);
+    setCurrentPage(1); // Reset current page to 1 after filtering
   };
 
   // Handle Type Filtering
@@ -294,20 +310,8 @@ const Pokédex = () => {
   };
 
   return (
-    <div style={{ margin: "0 90px", position: "relative", overflow: "hidden" }}>
-      <div
-        style={{
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          filter: "brightness(0.5)",
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          zIndex: -1,
-        }}
-      />
+    <div className="app-container">
+      <div className="background-overlay" />
       <div className="app-container">
         {loading ? (
           <div className="loading-screen">
@@ -320,87 +324,59 @@ const Pokédex = () => {
           </div>
         ) : (
           <>
-
-            {/* Filter Bar for Region Selection */}
+            {/* Filter Bar for Region and Type Selection */}
             <div className="filter-bar">
-              {/* Pokéball Icon */}
               <img
                 src="https://www.freeiconspng.com/thumbs/pokeball-png/free-pokeball-download-3.png"
                 alt="Region Icon"
                 className="pokeball-icon"
                 onClick={toggleSearch}
               />
-
-              {/* Search bar and button */}
               {showSearch && (
-                <form className="search-container" onSubmit={handleSearch}>
+                <form onSubmit={handleSearch} className="search-container">
+                  {" "}
+                  {/* Add class here */}
                   <input
                     type="text"
-                    placeholder="Search by ID or Name..."
-                    className="search-input"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)} // Update searchTerm on input change
+                    value={searchInputValue}
+                    onChange={(e) => setSearchInputValue(e.target.value)}
+                    placeholder="Enter Pokémon ID or Name"
+                    className="search-input" // Add class for styling
                   />
                   <button type="submit" className="search-button">
                     Search
-                  </button>
+                  </button>{" "}
+                  {/* Add class for styling */}
                 </form>
               )}
 
-              <button
-                onClick={() => handleRegionFilter("all")}
-                className={`filter-button ${
-                  activeRegion === "all" ? "active" : ""
-                }`}
-              >
-                All Regions
-              </button>
-              <button
-                onClick={() => handleRegionFilter("kanto")}
-                className={`filter-button ${
-                  activeRegion === "kanto" ? "active" : ""
-                }`}
-              >
-                Kanto
-              </button>
-              <button
-                onClick={() => handleRegionFilter("johto")}
-                className={`filter-button ${
-                  activeRegion === "johto" ? "active" : ""
-                }`}
-              >
-                Johto
-              </button>
-              <button
-                onClick={() => handleRegionFilter("hoenn")}
-                className={`filter-button ${
-                  activeRegion === "hoenn" ? "active" : ""
-                }`}
-              >
-                Hoenn
-              </button>
-              <button
-                onClick={() => handleRegionFilter("sinnoh")}
-                className={`filter-button ${
-                  activeRegion === "sinnoh" ? "active" : ""
-                }`}
-              >
-                Sinnoh
-              </button>
-              <button
-                onClick={() => handleRegionFilter("unova")}
-                className={`filter-button ${
-                  activeRegion === "unova" ? "active" : ""
-                }`}
-              >
-                Unova
-              </button>
+              {["all", "kanto", "johto", "hoenn", "sinnoh", "unova"].map(
+                (region) => (
+                  <button
+                    key={region}
+                    onClick={() => handleRegionFilter(region)}
+                    className={`filter-button ${
+                      activeRegion === region ? "active" : ""
+                    }`}
+                  >
+                    {region.charAt(0).toUpperCase() + region.slice(1) ||
+                      "All Regions"}
+                  </button>
+                )
+              )}
             </div>
 
             {/* Display searched Pokémon */}
-            {searchedPokemon && (
+            {hasSearched && searchedPokemon ? (
               <div className="pokemon-info-container">
-                {/* Centering container */}
+                <button
+                  className="nav-button left-arrow"
+                  onClick={() => fetchPokemon(searchedPokemon.id - 1)}
+                  disabled={searchedPokemon.id === 1}
+                >
+                  &lt; {/* Left arrow */}
+                </button>
+
                 <div className="pokemon-info">
                   <h2>
                     {searchedPokemon.name.charAt(0).toUpperCase() +
@@ -415,16 +391,12 @@ const Pokédex = () => {
                     }
                     alt={searchedPokemon.name}
                     className="pokemon"
-                    style={{ width: "150px", height: "150px" }}
                   />
-                  {/* Display types with classes for styling */}
                   <div className="type-container">
-                    {" "}
-                    {/* Added class for flex container */}
                     {searchedPokemon.types.map((type) => (
                       <span
                         key={type.type.name}
-                        className={`type-badge type-${type.type.name}`} // Use class for background color
+                        className={`type-badge type-${type.type.name}`}
                       >
                         {type.type.name.charAt(0).toUpperCase() +
                           type.type.name.slice(1)}
@@ -432,16 +404,24 @@ const Pokédex = () => {
                     ))}
                   </div>
                   <p className="stats">
-                    Height: {searchedPokemon.height / 10} m
-                  </p>{" "}
-                  {/* Convert height to meters */}
+                    Height: {(searchedPokemon.height / 10).toFixed(1)} m
+                  </p>
                   <p className="stats">
-                    Weight: {searchedPokemon.weight / 10} kg
-                  </p>{" "}
-                  {/* Convert weight to kilograms */}
+                    Weight: {(searchedPokemon.weight / 10).toFixed(1)} kg
+                  </p>
                 </div>
+
+                <button
+                  className="nav-button right-arrow"
+                  onClick={() => fetchPokemon(searchedPokemon.id + 1)}
+                  disabled={searchedPokemon.id === maxPokemonId}
+                >
+                  &gt; {/* Right arrow */}
+                </button>
               </div>
-            )}
+            ) : hasSearched ? (
+              <div className="nullInfo"> <img className="noResult" src="https://static.wikia.nocookie.net/video-game-championship-wrestling/images/1/12/Professor_Oak_Real.png" /> Pokémon does not exist.</div>
+            ) : null}
 
             {/* Filter Bar for Type Selection */}
             <div className="filter-bar">
@@ -466,59 +446,53 @@ const Pokédex = () => {
                 </button>
               ))}
             </div>
+
             {/* Pokémon Grid Display */}
             <div className="pokemon-grid">
               {currentPokemon.length > 0 ? (
-                currentPokemon.map((pokemon) => {
-                  const primaryType = pokemon.types[0].type.name;
-                  const typeColor = typeColors[primaryType] || "#FFFFFF";
-
-                  return (
-                    <div
-                      className="pokemon-card"
-                      key={pokemon.id}
-                      style={{
-                        background: `linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5))`,
-                        color: "#FFFFFF",
-                        border: `1px solid ${typeColor}`,
-                        borderRadius: "15px",
-                        padding: "10px",
-                      }}
-                    >
-                      <div className="pokemon-id">#{pokemon.id}</div>
-                      <h3 className="pokemon-name">
-                        {pokemon.name.charAt(0).toUpperCase() +
-                          pokemon.name.slice(1)}
-                      </h3>
-                      <img
-                        src={
-                          pokemon.sprites.versions["generation-v"][
-                            "black-white"
-                          ].animated.front_default
-                        }
-                        alt={pokemon.name}
-                        className="pokemon-sprite"
-                      />
-                      <div className="types-container">
-                        {pokemon.types.map((typeObj) => {
-                          const typeName = typeObj.type.name;
-                          return (
-                            <img
-                              key={typeName}
-                              src={typeIconUrls[typeName]}
-                              alt={typeName}
-                              onClick={() => {
-                                setSelectedType(typeName);
-                                setModalOpen(true); // Open modal when a type icon is clicked
-                              }}
-                              className="type-icon"
-                            />
-                          );
-                        })}
-                      </div>
+                currentPokemon.map((pokemon) => (
+                  <div
+                    className="pokemon-card"
+                    key={pokemon.id}
+                    style={{
+                      background: `linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5))`,
+                      color: "#FFFFFF",
+                      border: `1px solid ${
+                        typeColors[pokemon.types[0].type.name] || "#FFFFFF"
+                      }`,
+                      borderRadius: "15px",
+                      padding: "10px",
+                    }}
+                  >
+                    <div className="pokemon-id">#{pokemon.id}</div>
+                    <h3 className="pokemon-name">
+                      {pokemon.name.charAt(0).toUpperCase() +
+                        pokemon.name.slice(1)}
+                    </h3>
+                    <img
+                      src={
+                        pokemon.sprites.versions["generation-v"]["black-white"]
+                          .animated.front_default
+                      }
+                      alt={pokemon.name}
+                      className="pokemon-sprite"
+                    />
+                    <div className="types-container">
+                      {pokemon.types.map((typeObj) => (
+                        <img
+                          key={typeObj.type.name}
+                          src={typeIconUrls[typeObj.type.name]}
+                          alt={typeObj.type.name}
+                          onClick={() => {
+                            setSelectedType(typeObj.type.name);
+                            setModalOpen(true);
+                          }}
+                          className="type-icon"
+                        />
+                      ))}
                     </div>
-                  );
-                })
+                  </div>
+                ))
               ) : (
                 <p>No Pokémon found in the {selectedRegion} region.</p>
               )}
