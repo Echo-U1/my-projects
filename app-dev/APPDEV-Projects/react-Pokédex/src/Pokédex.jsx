@@ -183,27 +183,35 @@ const Pokédex = () => {
     setShowSearch(!showSearch);
   };
 
-  // Handle Filtering for both Type and Region
-  const filterPokemon = () => {
-    const filtered = allPokemon.filter((pokemon) => {
-      const isRegionMatch =
-        activeRegion === "all" ||
-        (activeRegion === "kanto" && pokemon.id <= 151) ||
-        (activeRegion === "johto" && pokemon.id > 151 && pokemon.id <= 251) ||
-        (activeRegion === "hoenn" && pokemon.id > 251 && pokemon.id <= 386) ||
-        (activeRegion === "sinnoh" && pokemon.id > 386 && pokemon.id <= 493) ||
-        (activeRegion === "unova" && pokemon.id > 493 && pokemon.id <= 649);
+ // Handle Filtering for both Type and Region
+ const filterPokemon = () => {
+  const filtered = allPokemon.filter((pokemon) => {
+    const isRegionMatch =
+      activeRegion === "all" ||
+      (activeRegion === "kanto" && pokemon.id <= 151) ||
+      (activeRegion === "johto" && pokemon.id > 151 && pokemon.id <= 251) ||
+      (activeRegion === "hoenn" && pokemon.id > 251 && pokemon.id <= 386) ||
+      (activeRegion === "sinnoh" && pokemon.id > 386 && pokemon.id <= 493) ||
+      (activeRegion === "unova" && pokemon.id > 493 && pokemon.id <= 649);
 
-      const isTypeMatch =
-        activeType === "all" ||
-        pokemon.types.some((typeObj) => typeObj.type.name === activeType);
+    const isTypeMatch =
+      activeType === "all" ||
+      pokemon.types.some((typeObj) => typeObj.type.name === activeType);
 
-      return isRegionMatch && isTypeMatch;
-    });
+    return isRegionMatch && isTypeMatch;
+  });
+
+  // Log the result to check if filtering works
+  console.log('Filtered Pokémon:', filtered);
+
+
+
     
     setFilteredPokemon(filtered);
     setCurrentPage(1); // Reset current page to 1 after filtering
   };
+
+  
 
   // Handle Type Filtering
   const handleTypeFilter = (type) => {
@@ -307,32 +315,46 @@ const Pokédex = () => {
               </button>
             ))}
           </div>
-  
-          {/* Pokémon Grid Display */}
-          <div className="pokemon-grid">
-            {currentPokemon.length > 0 ? (
-              currentPokemon.map((pokemon) => (
-                <div className="pokemon-card" key={pokemon.id} style={{
-                  background: `linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5))`,
-                  color: "#FFFFFF",
-                  border: `1px solid ${typeColors[pokemon.types[0].type.name] || "#FFFFFF"}`,
-                  borderRadius: "15px", padding: "10px",
-                }}>
-                  <div className="pokemon-id">#{pokemon.id}</div>
-                  <h3 className="pokemon-name">{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</h3>
-                  <img src={pokemon.sprites.versions["generation-v"]["black-white"].animated.front_default} alt={pokemon.name} className="pokemon-sprite" />
-                  <div className="types-container">
-                    {pokemon.types.map((typeObj) => (
-                      <img key={typeObj.type.name} src={typeIconUrls[typeObj.type.name]} alt={typeObj.type.name} onClick={() => {
-                        setSelectedType(typeObj.type.name);
-                        setModalOpen(true);
-                      }} className="type-icon" />
-                    ))}
-                  </div>
-                </div>
-              ))
-            ) : <p>No Pokémon found in the {selectedRegion} region.</p>}
-          </div>
+
+ {/* Pokémon Grid Display */}
+<div className="pokemon-grid">
+  {currentPokemon.length > 0 ? (
+    currentPokemon.map((pokemon) => (
+      <div className="pokemon-card" key={pokemon.id} style={{
+        background: `linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5))`,
+        color: "#FFFFFF",
+        border: `1px solid ${typeColors[pokemon.types[0].type.name] || "#FFFFFF"}`,
+        borderRadius: "15px", padding: "10px",
+      }}>
+        <div className="pokemon-id">#{pokemon.id}</div>
+        <h3 className="pokemon-name">{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</h3>
+        <img src={pokemon.sprites.versions["generation-v"]["black-white"].animated.front_default} alt={pokemon.name} className="pokemon-sprite" />
+        <div className="types-container">
+          {pokemon.types.map((typeObj) => (
+            <img key={typeObj.type.name} src={typeIconUrls[typeObj.type.name]} alt={typeObj.type.name} onClick={() => {
+              setSelectedType(typeObj.type.name);
+              setModalOpen(true);
+            }} className="type-icon" />
+          ))}
+        </div>
+      </div>
+    ))
+  ) : (
+    <div className="no-pokemon-message">
+      {console.log('No Pokémon found')}
+      {/* Professor Oak Image */}
+      <img 
+        src="https://static.wikia.nocookie.net/video-game-championship-wrestling/images/1/12/Professor_Oak_Real.png" 
+        alt="Professor Oak" 
+        className="no-result-image"
+      />
+      {/* Message when no Pokémon are found */}
+      <p>No Pokémon of type "{activeType}" found in the {activeRegion.charAt(0).toUpperCase() + activeRegion.slice(1)} region.</p>
+    </div>
+  )}
+</div>
+
+
   
           {/* Pagination Controls */}
           <div className="pagination-controls">

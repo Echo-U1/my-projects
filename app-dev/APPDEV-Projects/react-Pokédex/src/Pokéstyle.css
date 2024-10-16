@@ -450,10 +450,19 @@ ul{
   margin: 20px 0; /* Space above and below the container */
 }
 
-.noResult {
-  height: 330px;
-  width: auto;
-  border-radius: 10px; /* Rounded corners */
-  padding: 20px; /* Padding inside the card */
+.no-pokemon-message {
+  text-align: center;
+  margin-top: 20px;
+}
 
+.no-result-image {
+  width: 200px; /* Adjust size */
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.no-pokemon-message p {
+  font-size: 1.5rem;
+  color: #ffffff;
+  font-family: "Comfortaa", sans-serif;
 }
