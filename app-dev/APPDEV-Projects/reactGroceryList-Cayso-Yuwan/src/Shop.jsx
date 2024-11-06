@@ -32,18 +32,19 @@ export default function Shop(props) {
     // Remove the item from the cart entirely
     setCart((prevCart) => prevCart.filter((cartItem) => cartItem.id !== item.id));
     // Reset the count for that item to 0
-    setItemCounts((prevCounts) => ({
-      ...prevCounts,
-      [item.id]: 0, // Reset count to zero after removing from cart
-    }));
+    setItemCounts((prevCounts) => {
+      const newCounts = { ...prevCounts };
+      delete newCounts[item.id]; // Remove item count from the state
+      return newCounts;
+    });
   };
 
   // Function to handle clicking the "+" button (add item to the cart)
   const handlePlus = (item) => {
-    setItemCounts((prevCounts) => ({
-      ...prevCounts,
-      [item.id]: (prevCounts[item.id] || 0) + 1,
-    }));
+    setItemCounts((prevCounts) => {
+      const newCount = (prevCounts[item.id] || 0) + 1;
+      return { ...prevCounts, [item.id]: newCount };
+    });
     addItem(item); // Add item to the cart
   };
 
@@ -101,15 +102,33 @@ export default function Shop(props) {
     setPaymentAmount(e.target.value);
   };
 
+  // Emoji for different fruits based on name
+  const getFruitEmoji = (itemName) => {
+    switch (itemName.toLowerCase()) {
+      case 'grapes':
+        return '🍇'; // Grapes emoji
+      case 'orange':
+        return '🍊'; // Orange emoji
+      case 'kiwi':
+        return '🥝'; // Kiwi emoji
+      case 'banana':
+        return '🍌'; // Banana emoji
+      case 'cucumber':
+        return '🥒'; // Cucumber emoji
+      default:
+        return '🍏'; // Default emoji if no match
+    }
+  };
+
   return (
     <div className="container">
-      <h1>This is the shop!</h1>
+      <h1>MY FRUTAS SHOP</h1>
       
       {/* Shop Items */}
       <div className="shop-items">
         {shopItems.map((item) => (
           <div className="shop-item" key={item.id}>
-            <h4>{item.name}</h4>
+            <h4>{getFruitEmoji(item.name)} {item.name}</h4>
             <p>Price: ${item.price}</p>
             <button onClick={() => handlePlus(item)}>+</button>
             <p>{itemCounts[item.id] || 0}</p>
@@ -124,7 +143,7 @@ export default function Shop(props) {
         <ul>
           {cart.map((product) => (
             <li className="cart-item" key={product.id}>
-              <p>{product.name} x{product.count}</p>
+              <p>{getFruitEmoji(product.name)} {product.name} x{product.count}</p>
               <p>Total Price: ${product.price * product.count}</p>
               <button onClick={() => removeItem(product)}>Remove</button>
             </li>
@@ -155,7 +174,7 @@ export default function Shop(props) {
             <ul>
               {receipt.items.map((item) => (
                 <li key={item.id}>
-                  {item.name} x{item.count} - ${item.price * item.count}
+                  {getFruitEmoji(item.name)} {item.name} x{item.count} - ${item.price * item.count}
                 </li>
               ))}
             </ul>
