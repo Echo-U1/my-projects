@@ -41,6 +41,7 @@ export default function AdminPanel(props) {
 
     if (props.isLoggedIn === false) { // Ensure prop name is consistent
         return <Login />;
+        
     } else {
         return (
             <div>
