@@ -209,6 +209,13 @@ padding: 0;
     box-shadow: 0 0 10px #FF9900, 0 0 20px #FF9900, 0 0 30px #FF3A3A;
     }
 
+    .float3{
+      margin-left: 75%;
+      animation: floating 3s ease-in-out infinite; /* Apply floating animation */
+      border-radius: 30px;
+      height: 450px;
+      }
+
 .name{
   text-align: center;
   font-size: 90px;
