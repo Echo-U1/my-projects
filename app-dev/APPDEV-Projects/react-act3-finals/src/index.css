@@ -1,0 +1,278 @@
+/* spiderman.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
+
+
+/* Body and Heading Font Styling */
+
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+  
+}
+
+/* Body */
+body {
+  background-color: #121212;  /* Dark background */
+  color: #ffffff;  /* White text */
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image: url('');  /* Optional background image */
+  background-size: cover;
+  background-position: center center;
+  
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: #FF3A3A; /* Spider-Verse red */
+  font-family: 'Michroma', sans-serif; /* Use the imported font */
+  font-weight: bold;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 58, 58, 0.9);
+}
+
+
+/* Main container */
+.container {
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+/* Navigation Bar */
+nav {
+  background-color: #101010; /* Dark background */
+  padding: 10px 20px;
+  border-bottom: 2px solid #FF3A3A; /* Spider-Verse red */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav ul {
+  list-style-type: none;
+  display: flex;
+}
+
+nav ul li {
+  margin: 0 15px;
+}
+
+nav ul li a {
+  font-size: 18px;
+  color: #FF3A3A;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #FF9900; /* Neon orange on hover */
+  text-shadow: 0 0 5px #FF9900, 0 0 10px #FF9900;
+}
+
+/* Button Styles */
+button {
+  background-color: #FF3A3A;
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 58, 58, 0.7);
+}
+
+button:hover {
+  background-color: #FF9900;
+  box-shadow: 0 0 20px rgba(255, 58, 58, 0.9);
+}
+
+/* Comic Book Speech Bubbles */
+.speech-bubble {
+  position: relative;
+  background-color: #FF3A3A;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  display: inline-block;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.speech-bubble:after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #FF3A3A;
+  bottom: -10px;
+  left: 20px;
+}
+
+/* Hero Section (Main) */
+.hero {
+  padding: 60px 20px;
+  background-color: rgba(255, 58, 58, 0.7);
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(255, 58, 58, 0.8);
+}
+
+.hero h1 {
+  font-size: 4rem;
+  text-shadow: 0 0 10px #FF3A3A, 0 0 20px #FF3A3A;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+
+
+/* Footer */
+footer {
+  background-color: #101010;
+  color: #ffffff;
+  padding: 30px 20px;
+  text-align: center;
+  border-top: 2px solid #FF3A3A;
+  font-size: 14px;
+}
+
+
+
+/* Comic Dot Pattern (Spider-Verse style) */
+.dots-background {
+  background-image: radial-gradient(circle, rgba(255, 58, 58, 0.5) 2px, transparent 2px);
+  background-size: 10px 10px;
+}
+
+/* Optional text glow (for emphasis) */
+.glow {
+  text-shadow: 0 0 10px #FF9900, 0 0 20px #FF9900, 0 0 30px #FF3A3A;
+}
+
+/* Animation for comic elements */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+  100% { transform: translateX(0); }
+}
+
+/* Apply comic book shake effect */
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.product{
+margin-left: 13%;
+height: 900px;
+padding: 0;
+}
+.float{
+  position: absolute; /* Absolutely positioned to float above content */
+  top: 65%; /* You can adjust this as needed */
+  left: 75%;
+  overflow: hidden;
+  transform: translateX(-50%); /* Center the image horizontally */
+  animation: floating 3s ease-in-out infinite; /* Apply floating animation */
+  z-index: 9999; 
+  height: 480px;
+  }
+  .float2{
+    position: absolute; /* Absolutely positioned to float above content */
+    top: 65%; /* You can adjust this as needed */
+    left: 20%;
+    overflow: hidden;
+    transform: translateX(-50%); /* Center the image horizontally */
+    animation: floating 3s ease-in-out infinite; /* Apply floating animation */
+    z-index: 9999; 
+    border-radius: 30px;
+    height: 350px;
+    box-shadow: 0 0 10px #FF9900, 0 0 20px #FF9900, 0 0 30px #FF3A3A;
+    }
+
+.name{
+  text-align: center;
+  font-size: 90px;
+  font-family: 'Michroma';
+  color: #FF9900;
+}
+
+
+@keyframes glowing {
+  0% {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 255, 1.0);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+  }
+}
+
+/* Floating animation */
+@keyframes floating {
+  0% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-10px); /* Float up */
+  }
+  100% {
+    transform: translateX(-50%) translateY(0); /* Float back down */
+  }
+}
+
+h1{
+  text-align: center;
+  font-size: 50px;
+  color: #FF9900;
+}
+
+h2{
+  margin-left: 50px;
+  font-size: 30px;
+}
+
+footer{
+  h2{
+    color: #ff0000;
+    font-size: 20px;
+
+  }
+}
+
+
+h3{
+  margin-left: 90px;
+  color: #949494;
+}
+p{
+  margin-left: 95px;
+  font-size: 20px;
+}
+
+li{
+  margin-left: 90px;
+  font-size: 20px;
+  list-style: none;
+}
