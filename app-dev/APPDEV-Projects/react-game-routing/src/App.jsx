@@ -12,7 +12,7 @@ function App() {
     <h1>U1 GAMES</h1>
       <nav>
         <ul className="navbar">
-          <li className="nav"><Link to= "/home">Home</Link></li>
+          <li className="nav"><Link to= "/">Home</Link></li>
           <li className="nav"><Link to= "/about">About</Link></li>
           <li className="nav"><Link to= "/games">Games</Link></li>
         </ul>
@@ -20,7 +20,7 @@ function App() {
 
        {/*Routes for Application */}
        <Routes>
-        <Route path="/home" element={<Home/>}/>
+        <Route path="/" element={<Home/>}/>
         <Route path="/about" element={<About/>}/>
         <Route path="/games">
         <Route index element = {<Games/>}/>

@@ -12,14 +12,14 @@ function App() {
     <h1>REACT PAGE</h1>
       <nav>
         <ul>
-          <li><Link to= "/home">Home</Link></li>
+          <li><Link to= "/">Home</Link></li>
           <li><Link to= "/about">About</Link></li>
           <li><Link to= "/games">Games</Link></li>
         </ul>
       </nav>
        {/*Routes for Application */}
        <Routes>
-        <Route path="/home" element={<Home/>}/>
+        <Route path="/" element={<Home/>}/>
         <Route path="/about" element={<About/>}/>
         <Route path="/games">
         <Route index element = {<Games/>}/>
