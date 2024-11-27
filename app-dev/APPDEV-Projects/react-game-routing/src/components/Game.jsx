@@ -6,10 +6,11 @@ export  default function Game(){
         
         <div>
             <h1>{game.name}</h1>
-            <p>{game.description}</p>
+            <img className="background-2" src={game.background} alt={game.name}  />
+            <p className="description-2">{game.description}</p>
             <hr></hr>
             <h2>Reviews:</h2>
-            <ul>
+            <ul className="reviews">
                 <li className="comments">{game.review1}</li>
                 <li className="comments">{game.review2}</li>
                 <li className="comments">{game.review3}</li>

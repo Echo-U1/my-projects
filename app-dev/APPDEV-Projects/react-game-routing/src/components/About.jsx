@@ -1,8 +1,8 @@
 export default function About(){
     return(
         <>  
-            <h1>About Page</h1>
-            <p>Showcase my favorite games</p>
+            <h1 className="welcom">About Page</h1>
+            <p className="welcomer">Showcase my favorite games</p>
         </>
     )
 }
