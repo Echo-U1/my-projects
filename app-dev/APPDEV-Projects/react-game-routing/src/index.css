@@ -132,16 +132,16 @@ li a{
   font-size: 20px;
   font-family: 'Montserrat Alternates';
   text-align: justify;
-  margin-left: 10px;
-  margin-right: 10px;
+  margin-left: 80px;
+  margin-right: 80px;
 }
 
 .description-2{
   font-size: 20px;
   font-family: 'Montserrat Alternates';
   text-align: justify;
-  margin-left: 50px;
-  margin-right: 50px;
+  margin-left: 90px;
+  margin-right: 90px;
 }
 
 h1{
@@ -204,6 +204,7 @@ footer{
   border-radius: 20px;
   height: 450px;
   width: 350px;
+  transition: all 0.3s ease-in-out;
 }
 
 .gridImag:hover{
