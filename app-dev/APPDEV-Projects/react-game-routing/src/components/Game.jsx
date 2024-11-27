@@ -7,12 +7,12 @@ export  default function Game(){
         <div>
             <h1>{game.name}</h1>
             <p>{game.description}</p>
-
+            <hr></hr>
             <h2>Reviews:</h2>
             <ul>
-                <li>{game.review1}</li>
-                <li>{game.review2}</li>
-                <li>{game.review3}</li>
+                <li className="comments">{game.review1}</li>
+                <li className="comments">{game.review2}</li>
+                <li className="comments">{game.review3}</li>
             </ul>
         </div>
         

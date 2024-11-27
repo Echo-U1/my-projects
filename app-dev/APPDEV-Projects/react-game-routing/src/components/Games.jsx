@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom"
 const games = [
+    
     {id:1,
      name: 'Monster Hunter: World',
+     image:'https://interfaceingame.com/wp-content/uploads/monster-hunter-world/monster-hunter-world-cover-375x500.jpg',
+     background:'https://wallpapercave.com/wp/wp2860340.jpg',
      description:'Monster Hunter: World is an action-role-playing game and the fifth entry of the main Monster Hunter series developed and published by Capcom. The player takes the role of a Hunter traveling to the New World as a part of the Fifth Fleet. The Research Commission asks for volunteers to provide more support in the New World as they study new beasts, particularly the Elder Dragon Zorah Magdaros. Groups of hunters convene in Astera, the New Worlds primary base of operations as they utilize facilities to craft armor and weapons, buy provisions, and undertake quests. Monster Hunter: World features a series first online cross-region multiplayer, uniting the global player base. The game was released for PlayStation 4 and Xbox One on January 26th, 2018, and released on Microsoft Windows on August 9th, 2018. On September 6th, 2019 the Monster Hunter World: Iceborne expansion released.',
      author: 'Larry Correia',
      publisher:'CAPCOM',
@@ -11,6 +14,8 @@ const games = [
     },
     {id:2,
         name: 'Terraria',
+        image:'https://gamefaqs.gamespot.com/a/box/8/2/0/791820_front.jpg',
+        background:'https://th.bing.com/th/id/R.88cae6ab079b6c16c849cda46db12959?rik=NVjc8z2zNNZEjA&riu=http%3a%2f%2fgetwallpapers.com%2fwallpaper%2ffull%2fc%2f6%2f0%2f782708-terraria-wallpaper-hd-2139x1262-smartphone.jpg&ehk=F1GkZ1s1DrW1dw2FsCNnTFSw5QZpMrqWSWYfmvFKRCQ%3d&risl=&pid=ImgRaw&r=0',
         description:'Terraria is a 2011 action-adventure sandbox game developed by Re-Logic. Initially released for Windows, the game has since been ported to other PC and console platforms. It includes elements like exploration, crafting, building, painting, and combat with various creatures in a procedurally generated 2D world. Terraria has sold 58.7 million copies as of 2024, making it one of the best-selling video games of all time.',
         author: 'Daniel Roy',
         publisher:'Re-Logic, 505 Games',
@@ -20,6 +25,8 @@ const games = [
        },
     {id:3,
         name: 'Pokemon: Omega Ruby',
+        image:'https://m.media-amazon.com/images/M/MV5BODZjMzdkNzQtZDI1OS00NzUzLTk3MTgtOWVkNGE5NzFmMmMzXkEyXkFqcGdeQXVyMTA0MTM5NjI2._V1_.jpg',
+        background:'https://metro.co.uk/wp-content/uploads/2014/11/deltaepisode_300dpi.jpg',
         description:'Pokémon Omega Ruby and Pokémon Alpha Sapphire are the second and final paired Generation VI games, serving as enhanced remakes of the third-generation titles Pokémon Ruby and Sapphire. Announced on May 7, 2014, the games were released on November 21, 2014, in most regions, with Europe receiving them on November 28, 2014.',
         author:'Masafumi Nukita',
         publisher: 'Nintendo',
@@ -29,6 +36,8 @@ const games = [
     },
     {id:4,
         name: 'The Elder Scrolls V: Skyrim',
+        image:'https://th.bing.com/th/id/OIP.hnuOYB0O8ARpKOAcfDxy2wAAAA?rs=1&pid=ImgDetMain',
+        background:'https://external-preview.redd.it/245wRVUqQoT8-n9sg936OKgiRtKfaku6MMCuLHoBGlQ.jpg?width=1080&crop=smart&auto=webp&s=efd60f6162f76a03e8506189e01102f4ed5d4bc8',
         description:'The Elder Scrolls V: Skyrim is a 2011 action role-playing game developed by Bethesda Game Studios and published by Bethesda Softworks. It is the fifth main installment in The Elder Scrolls series, following The Elder Scrolls IV: Oblivion (2006). The game was released worldwide for Microsoft Windows, PlayStation 3, and Xbox 360 on November 11, 2011.',
         author:'Todd Howard',
         publisher: 'Bethesda Softworks',
@@ -38,6 +47,8 @@ const games = [
     },
     {id:5,
         name: 'Skullgirls',
+        image:'https://th.bing.com/th/id/OIP.iMwzBwgUOJr-gDDs_qI4AgHaLb?rs=1&pid=ImgDetMain',
+        background:'https://images.alphacoders.com/629/629193.jpg',
         description:'Skullgirls is a 2012 fighting video game developed by Reverge Labs and published by Autumn Games. Initially released digitally for PlayStation 3 and Xbox 360, it was later ported to various other home and portable systems. This 2D fighter features team-based combat and centers around the "Skull Heart," an artifact that grants wishes to women. If a woman with an impure soul uses the Skull Heart, she is transformed into a monster known as the "Skullgirl."',
         author:'Alex Ahad',
         publisher: 'Autumn Games, Marvelous',
@@ -54,9 +65,14 @@ export default function Games(){
             <h1>GAMES LIST:</h1>
                 <ul>
                     {games.map((game)=>(
-                        <li key = {game.id}>
-                            <Link to = {'/games/${game.id}'} state={{game}}>{game.name.toUpperCase()}</Link> <br />
-                            {game.description}
+                        <li className="games" key = {game.id}>
+                            <Link to = {'/games/${game.id}'} state={{game}}>
+                            <h1 className="title">{game.name.toUpperCase()}</h1> <br></br>
+                            <img className="poster" src={game.image} alt={game.name}  />
+                            <img className="background" src={game.background} alt={game.name}  />
+                            </Link> <br />
+                             <p className="description">{game.description}</p>
+                            <hr className="gdivide"/>
                         </li>
                     ))}
                 </ul>
