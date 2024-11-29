@@ -23,10 +23,12 @@ function App() {
        <Routes>
         <Route path="/" element={<Home/>}/>
         <Route path="/about" element={<About/>}/>
+
         <Route path="/games">
         <Route index element = {<Games/>}/>
         <Route path = ":gameId" element = {<Game/>}/>
         </Route>
+        
         <Route path="*" element={<NotFound/>}/>
        </Routes>
        <Footer></Footer>
