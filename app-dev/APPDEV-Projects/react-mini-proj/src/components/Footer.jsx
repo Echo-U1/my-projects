@@ -6,7 +6,6 @@ export default function Footer(){
             &copy; {new Date().getFullYear()} IMAGINE WORLDS || by: Yuwan Cayso
             </h4>
            </div>
-            
         </footer>
     )
        
