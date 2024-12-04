@@ -2,17 +2,26 @@ import { Link } from "react-router-dom"
 
 const products = [
     {id:1,
-     name: 'Pika Board',
-     image:'https://thecoopidea.com/cdn/shop/products/PP__1.png?v=1666208990',
-     background:'',
+     name: 'PikaBoard',
+     image:'https://thecoopidea.com/cdn/shop/products/PP-02_20623e0f-406c-4d6e-afea-95da40cc945e.png?v=1666208987&width=800',
+     background:'https://cdn.shopify.com/s/files/1/0253/3294/0882/t/3/assets/mobile_-1-1666212895262.png?v=1666212897',
      description:'At Imagine Worlds, we bring your favorite Pokémon to life with our exclusive Pikachu Artisan Keyboard. This limited-edition keyboard is designed for Pokémon fans and keyboard enthusiasts alike, blending playful design with premium craftsmanship.',
-     description2: "The Pikachu Artisan Keyboard from Imagine Worlds features meticulously crafted custom keycaps made of high-quality ABS plastic. These keycaps, showcasing vibrant yellow and iconic Pikachu facial expressions, are durable, fade-resistant, and designed to withstand heavy use. The keyboard is equipped with RGB backlighting that offers a delightful electric glow, perfectly complementing the Pikachu theme. Users can choose from a variety of lighting effects to match their mood or gaming setup. You can select from different mechanical switches to ensure an exceptional typing experience—whether you prefer the clicky responsiveness of blue switches, the smoothness of red switches, or the balance of brown switches. The highlight of this keyboard is the artisan spacebar, featuring a hand-painted Pikachu in action, adding a unique touch. Additionally, the keyboard offers wireless connectivity with Bluetooth support, providing a clutter-free setup and compatibility with multiple devices.",
-     author: '',
-     publisher:'',
-     review1:'',
-     review2:'',
-     review3:''
-    }
+     price:'$100.00',
+    },
+    {id:2,
+        name: 'Eveeboard',
+        image:'https://thecoopidea.com/cdn/shop/products/PP-06_344c45dc-d218-4b40-81be-7db32edf2f96.png?v=1666209315&width=800',
+        background:'https://cdn.shopify.com/s/files/1/0253/3294/0882/t/3/assets/banner02-1666209894204.png?v=1666209900',
+        description: 'Introducing our Eevee Artisan Keyboard from Imagine Worlds! This charming keyboard features custom keycaps showcasing Eevee\'s evolutions in vibrant, fade-resistant colors. With dynamic RGB backlighting, customizable mechanical switches, and a unique hand-painted Eevee spacebar, it offers both style and performance. Enjoy wireless connectivity and a delightful typing experience with this versatile and whimsical addition to your setup. Perfect for any Pokémon fan!',
+        price:'$100.00',
+       },
+    {id:3,
+        name: 'Snorboard',
+        image:'https://thecoopidea.com/cdn/shop/products/PP-10.png?v=1666209259&width=800',
+        background:'https://cdn.shopify.com/s/files/1/0253/3294/0882/t/3/assets/banner03-1666209894232.png?v=1666209904',
+        description: 'Introducing the Snorlax Artisan Keyboard from Imagine Worlds! This cozy keyboard features custom keycaps with Snorlax\'s iconic design, soothing RGB backlighting, and a unique hand-painted Snorlax spacebar. Enjoy wireless connectivity and a delightful typing experience with this perfect addition for any Pokémon fan.',
+        price:'$100.00',
+       },
 
 ]
 
@@ -20,16 +29,41 @@ const products = [
 export default function Products(){
     return(
         <>
-            <h1>PRODUCTS</h1>
+            <h1 className="h1Texts">PRODUCTS</h1>
             <ul>
                 {products.map((product)=>(
                     <li className="products" key = {product.id}>
-                        <Link to = {'/products/${product.id}'} state={{product}}>
-                            <h1 className="title">{product.name.toUpperCase()}</h1> <br/>
+                        <div className="productsDiv"
+                        style={{ 
+                            display: 'flex', 
+                            alignItems: 'center', 
+                            background: `linear-gradient(to left, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 1)), url(${product.background})`, 
+                            backgroundSize: 'cover', 
+                            backgroundPosition: 'center', 
+                            borderRadius: '50px', 
+                            height:'600px',
+                            margin:'10px',
+                        }}
+                            >
+                            
+                        <Link className="prodName" to = {'/products/${product.id}'} state={{product}}>
                             <img className="picture" src={product.image} alt={product.name}  />
-                        </Link> <br />
-                         <p className="description">{product.description}</p>
-                         <hr/>
+                        </Link>
+                         <p className="description">
+                         <Link className="prodName" to = {'/products/${product.id}'} state={{product}}>
+                            <h1 className="title">{product.name.toUpperCase()}</h1>
+                         </Link>
+                             {product.description} 
+                             <br /> 
+                             <br /> 
+                            <h2>{product.price}</h2>
+                            
+                        </p>
+                         <br></br>
+                         
+                        </div>
+                        <hr/>
+                       
                     </li>
                 ))}
             </ul>

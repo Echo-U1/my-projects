@@ -4,11 +4,10 @@ export default function Product(){
     const product = location.state.product;
     return(
         <div>
-            <h1>{product.name}</h1>
-            <img className="background" src={product.background} alt={product.name}  />
+            <h1 className="productName">{product.name}</h1>
             <p className="description">{product.description}</p>
             <p className="description">{product.description2}</p>
-            <h2>MANUAL</h2> <br/>
+            <h1 className="manual">MANUAL</h1> <br/>
             <hr></hr>
         </div>
     )

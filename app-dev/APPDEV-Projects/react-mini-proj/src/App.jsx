@@ -14,7 +14,7 @@ function App() {
   return (
     <>
     <img className='background' src="https://images.squarespace-cdn.com/content/v1/613ef8a0a3de987d28d14431/1662051124297-VAO30XSO47Z7HPVSYSEV/Pokemon_SV_Worldmap.jpg?format=2500w" alt="" />
-    <h1 className="Name">Imagine Worlds</h1>
+    <h1 className="Name">IMAGINE WORLDS</h1>
       <nav>
         <ul className="navbar">
           <li className="nav"><Link to= "/">Home</Link></li>

@@ -1,30 +1,48 @@
 /*Imports*/
 @import url('https://fonts.googleapis.com/css2?family=Protest+Revolution&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..800&family=Protest+Revolution&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Bungee&display=swap');
 
 html{
   background-color: black;  
 }
 
-h1{
+.h1Texts{
     text-align: center;
-    color: rgb(255, 251, 39);
-    font-family: 'Protest Revolution';
+    color: rgb(253, 253, 253);
+    font-family: 'Parkinsans';
+    font-size: 60px;
     text-shadow: 3px 3px 5px rgba(0, 0, 0, 5.3);
 }
 
-p{
+.tagline{
+    color: white;
+    font-family: 'Parkinsans';
+    text-align:  center;
+    font-size: 25px;
+}
+
+.welcome{
     text-align: center;
+    color: rgb(39, 176, 255);
+    font-family: 'Bungee';
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 5.3);
+}
+
+.homeP{
+    text-align: justify;
+    text-align-last: center;
     color: white;
     font-family: 'Parkinsans';
     margin-left: 90px;
     margin-right: 90px;
 }
 
+
 .Name{
-    font-size: 50px;
+    font-size: 60px;
     text-align: center;
-    font-family: 'Protest Revolution';
+    font-family: 'Audiowide';
     color: white;
 }
 
@@ -50,8 +68,8 @@ p{
         margin-right: 60px;
         color: rgb(255, 255, 255);
         transition: all .5s ease;
-        font-size: 20px;
-        font-family: 'Protest Revolution';
+        font-size: 15px;
+        font-family: 'Parkinsans';
     }
     
     .nav a:hover{
@@ -67,4 +85,74 @@ footer{
     color: white;
     padding: 25px;
     background-color: black;
+}
+
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 100px;
+}
+
+.grid img {
+    width: 400px;
+    height: 560px;
+    border-radius: 8px;
+}
+
+.picture{
+    width: 650px;
+    height: 650px;
+    transition: all 0.3s ease-in-out;
+    margin-left: 30px;
+ 
+}
+.picture:hover{
+    transform: scale(1.06);
+}
+
+.description{
+    font-size: 15px;
+}
+
+.products{
+    list-style: none
+}
+
+.products a{
+    text-decoration: none;
+    color: white;
+    margin-left: 50px;
+    font-family: 'Parkinsans';
+    font-size: 20px;
+    transition: all .5s ease;
+    margin-top: 100px;
+}
+
+.description{
+    text-align: justify;
+    color: white;
+    font-family: 'Parkinsans';
+    margin-left: 90px;
+    margin-right: 90px;
+}
+
+.title {
+    text-align: left;
+    font-size: 40px;
+    color: white;
+    font-family: 'Parkinsans';
+    transition: all 0.3s ease-in-out;
+}
+
+.description h1:hover{
+    color: rgb(255, 238, 87);
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 5.3);
+}
+
+.productName,.manual{
+    text-align: center;
+    color: white;
+    font-family: 'Parkinsans';
 }
