@@ -4,7 +4,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Bungee&display=swap');
 
 html{
-  background-color: black;  
+  background-color: black;
+  color: white;
+  font-family: 'Parkinsans';
 }
 
 .h1Texts{
