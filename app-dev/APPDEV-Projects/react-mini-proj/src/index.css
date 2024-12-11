@@ -80,32 +80,21 @@ html{
 }
 
 footer{
-    border-top-left-radius: 30px;
-    border-top-right-radius: 30px;
     font-family: 'Roboto Condensed';
     text-align: center;
     color: white;
     padding: 25px;
     background-color: black;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
 }
 
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 10px;
-    margin: 100px;
-}
 
-.grid img {
-    width: 400px;
-    height: 560px;
-    border-radius: 8px;
-}
 
 .picture{
     width: 650px;
-    height: 650px;
+    height: auto;
     transition: all 0.3s ease-in-out;
     margin-left: 30px;
  
@@ -157,4 +146,498 @@ footer{
     text-align: center;
     color: white;
     font-family: 'Parkinsans';
+}
+
+.profilePic{
+    height: 100px;
+    width: auto;
+}
+
+.product-container{
+    background-color: rgba(0, 0, 0, 0.329);
+    padding: 30px;
+}
+.review-section {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    max-width: 600px; /* Make sure the form does not stretch too wide */
+    margin-left: auto;
+    margin-right: auto;
+    font-family: 'Parkinsans', sans-serif;
+}
+
+.review {
+    color: rgb(255, 121, 32);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.product-form{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+label {
+    font-size: 1rem;
+    color: white;
+    margin-bottom: 5px;
+}
+
+input[type="number"], textarea {
+    background-color: #333;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px; /* Make textarea larger */
+}
+
+input[type="number"] {
+    height: 40px; /* Ensuring consistency in size */
+}
+
+.prod-btn {
+    background-color: rgb(39, 176, 255);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+    width: 100%; /* Make button span the full width */
+}
+
+.prod-btn :hover {
+    background-color: rgb(30, 130, 190);
+}
+
+button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+/* Hero Section */
+.hero {
+    background: url('https://your-image-url.com') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    font-family: 'Audiowide', sans-serif;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-button {
+    background-color: rgb(39, 176, 255);
+    color: white;
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: rgb(30, 130, 190);
+}
+
+/* About Us Section */
+.about-us {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: rgb(255, 102, 0);
+    margin-bottom: 20px;
+}
+
+.section-text {
+    font-size: 1.1rem;
+    color: white;
+    line-height: 1.6;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Key Features Section */
+.key-features {
+    padding: 60px 20px;
+    background-color: rgb(0, 0, 0);
+    color: white;
+    text-align: center;
+}
+
+.features-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.feature {
+    max-width: 300px;
+}
+
+.feature h3 {
+    font-size: 1.6rem;
+    color: rgb(255, 102, 0);
+}
+
+.feature p {
+    font-size: 1.1rem;
+}
+
+/* Call to Action Section */
+.cta {
+    background-color: rgb(39, 176, 255);
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.cta-title {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.cta-text {
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    background-color: white;
+    color: rgb(39, 176, 255);
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: rgb(30, 130, 190);
+    color: white;
+}
+
+/* Tagline Section */
+.tagline-section {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: rgb(0, 0, 0);
+}
+
+.tagline {
+    font-size: 1.4rem;
+    color: white;
+    font-style: italic;
+}
+
+.resume-page {
+
+    font-family: 'Parkinsans';
+    color: #ffffff;
+    background-color: #000000ab;
+    padding: 20px;
+    margin: 0 auto;
+    max-width: 800px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-picture {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin-right: 20px;
+}
+
+.header-content {
+    flex-grow: 1;
+}
+
+.header-content h1 {
+    font-size: 2em;
+    margin: 0;
+}
+
+.header-content h2 {
+    font-size: 1.5em;
+    color: #ff6600;
+    margin: 5px 0;
+}
+
+.description {
+    font-size: 1.1em;
+    color: #929292;
+}
+
+.section-header {
+    font-size: 1.3em;
+    color: #333;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 5px;
+}
+
+.skills-section ul,
+.education-section ul,
+.experience-section ul,
+.projects-section ul,
+.certifications-section ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.skills-section li,
+.education-section li,
+.experience-section li,
+.projects-section li,
+.certifications-section li {
+    margin-bottom: 10px;
+}
+
+.vouch-section {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.vouch-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.vouch-button:hover {
+    background-color: #0056b3;
+}
+
+.vouch-button.disabled {
+    background-color: #d3d3d3;
+    cursor: not-allowed;
+}
+
+
+.company {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.member-card {
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+}
+
+.member-card:hover {
+    transform: scale(1.05);
+}
+
+.profile {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.prodName {
+    text-decoration: none;
+    color: #61dafb;
+}
+
+.name {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+    color: #ff9800;
+}
+
+a {
+    color: #61dafb;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #444;
+    margin-top: 20px;
+}
+
+
+.showcase-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.showcase-title {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.review-section {
+    margin-bottom: 40px;
+}
+
+.section-title2 {
+    color: white;
+    font-size: 2em;
+    border-bottom: 2px solid #ff9800;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.no-reviews {
+    text-align: center;
+    font-size: 1.2em;
+    color: #ff9800;
+}
+
+.review-card {
+    background-color: #2a2a2a;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.reviewer-name {
+    font-size: 1.5em;
+    color: #ff9800;
+    margin-bottom: 5px;
+}
+
+.item-purchased {
+    font-size: 1.2em;
+    color: #ffb74d;
+    margin-bottom: 5px;
+}
+
+.review-text {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+.rating {
+    color: #ffeb3b;
+    margin-bottom: 10px;
+}
+
+.review-date {
+    font-size: 0.9em;
+    color: #ffffff;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    background-color: #0000008c;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.342);
+    margin-bottom: 15px;
+}
+
+.about-section {
+    margin-bottom: 40px;
+}
+
+.about-title {
+    font-size: 2.5em;
+    color: #ff9800;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #ff9800;
+    padding-bottom: 5px;
+}
+
+.about-paragraph {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.about-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.about-list li {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    background-color: #333;
+    padding: 10px;
+    border-radius: 5px;
 }

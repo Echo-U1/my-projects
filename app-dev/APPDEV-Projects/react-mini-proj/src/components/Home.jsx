@@ -1,32 +1,64 @@
-export default function Home(){
-    return(
+import { Link } from "react-router-dom"; // Import Link from react-router-dom
+
+export default function Home() {
+    return (
         <>
-        <h1 className="welcome" >WELCOME TO IMAGINE WORLDS</h1>
-   
-        <p className="homeP">At Imagine Worlds, we are passionate about enhancing the typing and gaming experience through the creation, design, and sale of both 
-            artisan and regular mechanical keyboards. Our products are crafted with precision and care, ensuring they meet the highest standards
-             of functionality and durability. For the everyday office worker, our keyboards offer reliable performance and ergonomic design, making
-              them perfect for long hours of use. For passionate PC enthusiasts, our artisan keyboards bring a touch of uniqueness and personalization
-               to their setups, featuring stunning aesthetics and customizable options. We pride ourselves on catering to a diverse audience, understanding
-               that every user has unique needs and preferences. Whether you seek the minimalist elegance of a sleek, modern keyboard or the intricate beauty
-                of a handcrafted artisan piece, Imagine Worlds has something for everyone. Our commitment to quality and customer satisfaction drives us to continually
-                 innovate and provide keyboards that not only meet but exceed expectations.</p>
-      
-        <p className="tagline">"Imagine Worlds: Where Innovation Meets Your Fingertips"</p>
+            {/* Hero Section */}
+            <section className="hero">
+                <h1 className="hero-title">Welcome to Imagine Worlds</h1>
+                <p className="hero-subtitle">Enhancing Typing and Gaming Experiences with Precision and Innovation</p>
+                <p className="hero-description">
+                    At Imagine Worlds, we are passionate about creating, designing, and selling both artisan and regular mechanical keyboards.
+                    Our products are meticulously crafted to meet the highest standards of functionality and durability. Whether you’re an everyday office worker
+                    or a passionate PC enthusiast, we have a keyboard for you.
+                </p>
+                <Link to="/products"> {/* Link to Products page */}
+                    <button className="hero-button">Explore Our Products</button>
+                </Link>
+            </section>
 
-        <div class="grid"> 
-        <img className="gridIMG" src="https://i5.walmartimages.ca/images/Large/523/130/6000198523130.jpg" alt="Image 1"></img>
-        <img className="gridIMG" src="image1.jpg" alt="Image 1"></img>
-        <img className="gridIMG" src="image1.jpg" alt="Image 1"></img>
-        <img className="gridIMG" src="image1.jpg" alt="Image 1"></img>
-        <img className="gridIMG" src="image1.jpg" alt="Image 1"></img>
-        <img className="gridIMG" src="image1.jpg" alt="Image 1"></img>
-        <img className="gridIMG" src="image1.jpg" alt="Image 1"></img>
-        <img className="gridIMG" src="image1.jpg" alt="Image 1"></img>
-        <img className="gridIMG" src="image1.jpg" alt="Image 1"></img>
-        <img className="gridIMG" src="image1.jpg" alt="Image 1"></img>
-        </div>
+            {/* About Us Section */}
+            <section className="about-us">
+                <h2 className="section-title">About Us</h2>
+                <p className="section-text">
+                    Our mechanical keyboards are designed for those who appreciate both form and function. Crafted with precision, each keyboard is tailored to offer a unique
+                    experience, whether you’re working for hours or gaming for fun. At Imagine Worlds, we understand that every user has distinct preferences, and we pride ourselves on
+                    delivering exceptional quality and innovation in every product we offer.
+                </p>
+            </section>
 
+            {/* Key Features Section */}
+            <section className="key-features">
+                <h2 className="section-title">Why Choose Imagine Worlds?</h2>
+                <div className="features-container">
+                    <div className="feature">
+                        <h3>Ergonomic Design</h3>
+                        <p>Comfortable and stylish keyboards designed to keep you typing and gaming for hours without discomfort.</p>
+                    </div>
+                    <div className="feature">
+                        <h3>Customizable Options</h3>
+                        <p>From colors to key switches, personalize your keyboard to suit your unique style and preferences.</p>
+                    </div>
+                    <div className="feature">
+                        <h3>Durability</h3>
+                        <p>Our keyboards are built to last, with high-quality materials that withstand daily use and intense gaming sessions.</p>
+                    </div>
+                </div>
+            </section>
+
+            {/* Call to Action Section */}
+            <section className="cta">
+                <h2 className="cta-title">Ready to Experience the Future of Keyboards?</h2>
+                <p className="cta-text">Discover our full range of mechanical keyboards, perfect for both everyday use and gaming enthusiasts alike.</p>
+                <Link to="/products"> {/* Link to Products page */}
+                    <button className="cta-button">Shop Now</button>
+                </Link>
+            </section>
+
+            {/* Tagline Section */}
+            <section className="tagline-section">
+                <p className="tagline">"Imagine Worlds: Where Innovation Meets Your Fingertips"</p>
+            </section>
         </>
-    )
+    );
 }
