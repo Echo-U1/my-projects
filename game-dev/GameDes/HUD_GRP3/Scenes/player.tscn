@@ -392,7 +392,7 @@ sprite_frames = SubResource("SpriteFrames_3smsa")
 animation = &"walk-w"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-46, 23)
+position = Vector2(-42, 21)
 scale = Vector2(2.4699, 2.56667)
 shape = SubResource("CircleShape2D_5ef02")
 
