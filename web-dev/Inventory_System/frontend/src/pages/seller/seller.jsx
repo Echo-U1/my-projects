@@ -1,17 +1,22 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  FiUsers, 
+  FiTruck, 
   FiSearch, 
   FiFilter, 
   FiEdit2, 
-  FiTrash2, 
+  FiEye,
   FiPlus,
   FiX,
   FiSave,
-  FiEye,
-  FiMail,
-  FiPhone
+  FiTrash2,
+  FiHome,
+  FiUsers,
+  FiPackage,
+  FiUser,
+  FiCalendar,
+  FiDollarSign,
+  FiBox
 } from 'react-icons/fi';
 import './seller.css';
 
@@ -111,11 +116,45 @@ const Sellers = () => {
 
   return (
     <div className="min-h-screen bg-linear-to-br from-amber-50 via-orange-50 to-red-50 p-4 sm:p-6 sellers-container">
+      {/* Navigationers*/}
+       <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 mb-6">
+              <div className="flex flex-wrap gap-2 sm:gap-4 justify-center sm:justify-start">
+                <Link
+                  to="/home"
+                  className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
+                >
+                  <FiHome className="w-4 h-4" />
+                  <span>Dashboard</span>
+                </Link>
+                <Link
+                  to="/products"
+                  className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
+                >
+                  <FiPackage className="w-4 h-4" />
+                  <span>Products</span>
+                </Link>
+                <Link
+                  to="/packages"
+                  className="flex items-center space-x-2 px-4 py-2 bg-amber-100 text-amber-800 rounded-lg font-semibold"
+                >
+                  <FiUsers className="w-4 h-4" />
+                  <span>Sellers</span>
+                </Link>
+                <Link
+                  to="/packages"
+                  className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
+                >
+                  <FiTruck className="w-4 h-4" />
+                  <span>Packages</span>
+                </Link>
+              </div>
+            </div>
+      
       {/* Header Section - Mobile Optimized */}
       <div className="mb-6 sm:mb-8">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
           <div className="text-center sm:text-left">
-            <h1 className="text-2xl sm:text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-amber-700 to-orange-800">
+            <h1 className="text-2xl pb-5 sm:text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-amber-700 to-orange-800">
               Seller Management
             </h1>
             <p className="text-amber-700 mt-1 sm:mt-2 text-sm sm:text-lg">
@@ -136,7 +175,7 @@ const Sellers = () => {
         </div>
       </div>
 
-      {/* Search and Filter Bar - Mobile Optimized */}
+      {/* Search and Filter Bar*/}
       <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 sm:p-6 mb-4 sm:mb-6">
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between items-center">
           <div className="relative flex-1 w-full">
@@ -154,6 +193,8 @@ const Sellers = () => {
        
         </div>
       </div>
+
+      
 
       {/* Sellers Table - Mobile Responsive */}
       <div className="bg-white rounded-2xl shadow-xl border border-amber-100 overflow-hidden">

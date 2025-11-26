@@ -268,29 +268,6 @@ const Products = () => {
 
   return (
     <div className="min-h-screen bg-linear-to-br from-amber-50 via-orange-50 to-red-50 p-4 sm:p-6 products-container">
-      {/* Header Section */}
-      <div className="mb-6 sm:mb-8">
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-          <div className="text-center sm:text-left">
-            <h1 className="text-2xl sm:text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-amber-700 to-orange-800">
-              Product Management
-            </h1>
-            <p className="text-amber-700 mt-1 sm:mt-2 text-sm sm:text-lg">
-              Manage your inventory and product listings
-            </p>
-          </div>
-          
-          {/* Add Product Button */}
-          <button
-            onClick={handleAddProduct}
-            className="bg-linear-to-r from-amber-500 to-orange-600 text-white px-4 sm:px-6 py-3 rounded-xl font-semibold flex items-center justify-center space-x-2 hover:from-amber-600 hover:to-orange-700 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl w-full sm:w-auto"
-          >
-            <FiPlus className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span className="text-sm sm:text-base">Add New Product</span>
-          </button>
-        </div>
-      </div>
-
       {/* Navigation Bar */}
       <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 mb-6">
         <div className="flex flex-wrap gap-2 sm:gap-4 justify-center sm:justify-start">
@@ -324,6 +301,30 @@ const Products = () => {
           </Link>
         </div>
       </div>
+      {/* Header Section */}
+      <div className="mb-6 sm:mb-8">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+          <div className="text-center sm:text-left">
+            <h1 className="text-2xl pb-5 sm:text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-amber-700 to-orange-800">
+              Product Management
+            </h1>
+            <p className="text-amber-700 mt-1 sm:mt-2 text-sm sm:text-lg">
+              Manage your inventory and product listings
+            </p>
+          </div>
+          
+          {/* Add Product Button */}
+          <button
+            onClick={handleAddProduct}
+            className="bg-linear-to-r from-amber-500 to-orange-600 text-white px-4 sm:px-6 py-3 rounded-xl font-semibold flex items-center justify-center space-x-2 hover:from-amber-600 hover:to-orange-700 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl w-full sm:w-auto"
+          >
+            <FiPlus className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="text-sm sm:text-base">Add New Product</span>
+          </button>
+        </div>
+      </div>
+
+      
 
       {/* Tab Navigation */}
       <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 mb-6">

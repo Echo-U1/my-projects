@@ -58,6 +58,7 @@ const Register = () => {
 
   return (
     <div className="min-h-screen bg-linear-to-br from-amber-50 via-orange-50 to-red-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 register-container">
+      
       {/* Autumn decorative elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="autumn-leaf leaf-slow" style={{ left: '10%', animationDelay: '0s' }}></div>

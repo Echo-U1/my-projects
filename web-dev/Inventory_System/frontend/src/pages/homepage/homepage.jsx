@@ -222,13 +222,14 @@ const Home = () => {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-amber-50 via-orange-50 to-red-50 p-6 home-container">
+    
+    <div className="min-h-screen bg-linear-to-br from-amber-50 via-orange-50 to-red-50 p-6 home-container ">
       {/* Header Section */}
       <header className="mb-8">
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-amber-700 to-orange-800">
-              Dashboard Overview
+            <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-amber-700 to-orange-800 pb-5">
+              Inventory Management Sstem
             </h1>
             <p className="text-amber-700 mt-2 text-lg">
               Welcome back! Here's what's happening with your inventory today.
