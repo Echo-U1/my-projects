@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { 
   FiPackage, 
   FiSearch, 
@@ -9,16 +8,11 @@ import {
   FiPlus,
   FiX,
   FiSave,
-  FiHome,
-  FiUsers,
-  FiTruck,
   FiArchive,
-  FiShoppingBag,
-  FiCalendar,
-  FiDollarSign,
-  FiShoppingCart
+  FiChevronLeft,
+  FiChevronRight
 } from 'react-icons/fi';
-import './products.css';
+import PageLayout from '../components/pageLayout';
 
 const Products = () => {
   const [activeTab, setActiveTab] = useState('active');
@@ -30,6 +24,10 @@ const Products = () => {
   const [selectedProducts, setSelectedProducts] = useState([]);
   const [showArchiveConfirm, setShowArchiveConfirm] = useState(null);
   const [showUnarchiveConfirm, setShowUnarchiveConfirm] = useState(null);
+  
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   // Mock data - will be replaced with API calls
   const [products, setProducts] = useState([
@@ -80,7 +78,18 @@ const Products = () => {
       expiry_date: '2023-05-20',
       description: 'Pain Relief Tablets',
       is_archived: true
-    }
+    },
+    // Add more products to demonstrate pagination
+    { product_code: 'PRD001', product_name: 'Laptop', category: 'Electronics', retail_price: 45000, buying_price: 38000, stock: 5, status: 'In Stock', expiry_date: null, description: 'Gaming Laptop', is_archived: false },
+    { product_code: 'PRD002', product_name: 'Mouse', category: 'Electronics', retail_price: 800, buying_price: 500, stock: 20, status: 'In Stock', expiry_date: null, description: 'Wireless Mouse', is_archived: false },
+    { product_code: 'PRD003', product_name: 'Keyboard', category: 'Electronics', retail_price: 1200, buying_price: 800, stock: 15, status: 'In Stock', expiry_date: null, description: 'Mechanical Keyboard', is_archived: false },
+    { product_code: 'PRD004', product_name: 'Monitor', category: 'Electronics', retail_price: 8000, buying_price: 6500, stock: 3, status: 'Low Stock', expiry_date: null, description: '24-inch Monitor', is_archived: false },
+    { product_code: 'PRD005', product_name: 'Headphones', category: 'Electronics', retail_price: 2500, buying_price: 1800, stock: 12, status: 'In Stock', expiry_date: null, description: 'Noise Cancelling Headphones', is_archived: false },
+    { product_code: 'PRD006', product_name: 'Webcam', category: 'Electronics', retail_price: 1500, buying_price: 1000, stock: 8, status: 'Low Stock', expiry_date: null, description: 'HD Webcam', is_archived: false },
+    { product_code: 'PRD007', product_name: 'Speaker', category: 'Electronics', retail_price: 3000, buying_price: 2200, stock: 6, status: 'In Stock', expiry_date: null, description: 'Bluetooth Speaker', is_archived: false },
+    { product_code: 'PRD008', product_name: 'Tablet', category: 'Electronics', retail_price: 15000, buying_price: 12000, stock: 4, status: 'Low Stock', expiry_date: null, description: 'Android Tablet', is_archived: false },
+    { product_code: 'PRD009', product_name: 'Smartwatch', category: 'Electronics', retail_price: 5000, buying_price: 3500, stock: 10, status: 'In Stock', expiry_date: null, description: 'Fitness Smartwatch', is_archived: false },
+    { product_code: 'PRD010', product_name: 'Camera', category: 'Electronics', retail_price: 25000, buying_price: 20000, stock: 2, status: 'Low Stock', expiry_date: null, description: 'DSLR Camera', is_archived: false },
   ]);
 
   const [formData, setFormData] = useState({
@@ -95,6 +104,12 @@ const Products = () => {
 
   const categories = ['All', 'Instant Pack', 'Beverages', 'Medicine', 'Home Decor', 'Electronics', 'Clothing'];
 
+  // Mock user data - replace with actual user data from your auth system
+  const user = {
+    name: 'John Doe',
+    email: 'john.doe@example.com',
+  };
+
   // Filter products based on active tab, search term, and category
   const filteredProducts = products.filter(product => {
     const matchesTab = activeTab === 'active' ? !product.is_archived : product.is_archived;
@@ -105,8 +120,39 @@ const Products = () => {
     return matchesTab && matchesSearch && matchesCategory;
   });
 
+  // Pagination calculations
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentProducts = filteredProducts.slice(startIndex, startIndex + itemsPerPage);
+
   const activeProducts = products.filter(p => !p.is_archived);
   const archivedProducts = products.filter(p => p.is_archived);
+
+  // Handle page change
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
+
+  // Generate page numbers for pagination
+  const getPageNumbers = () => {
+    const pages = [];
+    const maxVisiblePages = 5;
+    
+    if (totalPages <= maxVisiblePages) {
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      const startPage = Math.max(1, currentPage - 2);
+      const endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+      
+      for (let i = startPage; i <= endPage; i++) {
+        pages.push(i);
+      }
+    }
+    
+    return pages;
+  };
 
   // Handle form input changes
   const handleInputChange = (e) => {
@@ -179,6 +225,7 @@ const Products = () => {
       expiry_date: '',
       description: ''
     });
+    setCurrentPage(1); // Reset to first page after adding/editing
   };
 
   // Handle archive product
@@ -234,10 +281,10 @@ const Products = () => {
 
   // Select all products
   const toggleSelectAll = () => {
-    if (selectedProducts.length === filteredProducts.length) {
+    if (selectedProducts.length === currentProducts.length) {
       setSelectedProducts([]);
     } else {
-      setSelectedProducts(filteredProducts.map(p => p.product_code));
+      setSelectedProducts(currentProducts.map(p => p.product_code));
     }
   };
 
@@ -259,48 +306,15 @@ const Products = () => {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'In Stock': return 'text-green-600 bg-green-100';
-      case 'Low Stock': return 'text-amber-600 bg-amber-100';
-      case 'Out of Stock': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'In Stock': return 'text-green-600 bg-green-100 border-green-200';
+      case 'Low Stock': return 'text-amber-600 bg-amber-100 border-amber-200';
+      case 'Out of Stock': return 'text-red-600 bg-red-100 border-red-200';
+      default: return 'text-gray-600 bg-gray-100 border-gray-200';
     }
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-amber-50 via-orange-50 to-red-50 p-4 sm:p-6 products-container">
-      {/* Navigation Bar */}
-      <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 mb-6">
-        <div className="flex flex-wrap gap-2 sm:gap-4 justify-center sm:justify-start">
-          <Link
-            to="/home"
-            className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
-          >
-            <FiHome className="w-4 h-4" />
-            <span>Dashboard</span>
-          </Link>
-          <Link
-            to="/products"
-            className="flex items-center space-x-2 px-4 py-2 bg-amber-100 text-amber-800 rounded-lg font-semibold"
-          >
-            <FiPackage className="w-4 h-4" />
-            <span>Products</span>
-          </Link>
-          <Link
-            to="/sellers"
-            className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
-          >
-            <FiUsers className="w-4 h-4" />
-            <span>Sellers</span>
-          </Link>
-          <Link
-            to="/packages"
-            className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
-          >
-            <FiTruck className="w-4 h-4" />
-            <span>Packages</span>
-          </Link>
-        </div>
-      </div>
+    <PageLayout user={user}>
       {/* Header Section */}
       <div className="mb-6 sm:mb-8">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
@@ -324,13 +338,11 @@ const Products = () => {
         </div>
       </div>
 
-      
-
       {/* Tab Navigation */}
       <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 mb-6">
         <div className="flex space-x-4">
           <button
-            onClick={() => setActiveTab('active')}
+            onClick={() => { setActiveTab('active'); setCurrentPage(1); }}
             className={`px-4 py-2 rounded-lg font-semibold transition-colors duration-200 ${
               activeTab === 'active'
                 ? 'bg-amber-500 text-white'
@@ -340,7 +352,7 @@ const Products = () => {
             Active Products ({activeProducts.length})
           </button>
           <button
-            onClick={() => setActiveTab('archived')}
+            onClick={() => { setActiveTab('archived'); setCurrentPage(1); }}
             className={`px-4 py-2 rounded-lg font-semibold transition-colors duration-200 ${
               activeTab === 'archived'
                 ? 'bg-amber-500 text-white'
@@ -370,7 +382,7 @@ const Products = () => {
           <div className="flex space-x-2 sm:space-x-3 w-full sm:w-auto">
             <select
               value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
+              onChange={(e) => { setSelectedCategory(e.target.value); setCurrentPage(1); }}
               className="px-3 sm:px-4 py-2 sm:py-3 border border-amber-200 rounded-xl bg-white text-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all duration-200 text-sm sm:text-base w-full sm:w-auto"
             >
               {categories.map(category => (
@@ -417,51 +429,51 @@ const Products = () => {
         </div>
       )}
 
-      {/* Products Table */}
-      <div className="bg-white rounded-2xl shadow-xl border border-amber-100 overflow-hidden">
+      {/* Desktop Table View */}
+      <div className="hidden lg:block bg-white rounded-2xl shadow-xl border border-amber-100 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="bg-linear-to-r from-amber-50 to-orange-50 border-b border-amber-100">
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   <input
                     type="checkbox"
-                    checked={selectedProducts.length === filteredProducts.length && filteredProducts.length > 0}
+                    checked={selectedProducts.length === currentProducts.length && currentProducts.length > 0}
                     onChange={toggleSelectAll}
                     className="rounded border-amber-300 text-amber-600 focus:ring-amber-500"
                   />
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Product Code
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Product Name
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Category
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Retail Price
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Stock
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-amber-100">
-              {filteredProducts.length > 0 ? (
-                filteredProducts.map((product) => (
+              {currentProducts.length > 0 ? (
+                currentProducts.map((product) => (
                   <tr 
                     key={product.product_code}
                     className="hover:bg-amber-50 transition-colors duration-150"
                   >
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <input
                         type="checkbox"
                         checked={selectedProducts.includes(product.product_code)}
@@ -469,68 +481,68 @@ const Products = () => {
                         className="rounded border-amber-300 text-amber-600 focus:ring-amber-500"
                       />
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm font-medium text-gray-900 bg-amber-100 px-2 sm:px-3 py-1 rounded-full">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-sm font-medium text-gray-900 bg-amber-100 px-3 py-1 rounded-full">
                         {product.product_code}
                       </span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
-                        <div className="w-6 h-6 sm:w-8 sm:h-8 bg-linear-to-r from-amber-400 to-orange-500 rounded-full flex items-center justify-center text-white font-semibold text-xs sm:text-sm mr-2 sm:mr-3">
-                          <FiPackage className="w-3 h-3 sm:w-4 sm:h-4" />
+                        <div className="w-8 h-8 bg-linear-to-r from-amber-400 to-orange-500 rounded-full flex items-center justify-center text-white font-semibold text-sm mr-3">
+                          <FiPackage className="w-4 h-4" />
                         </div>
-                        <span className="text-xs sm:text-sm font-medium text-gray-900 truncate max-w-[100px] sm:max-w-none">
+                        <span className="text-sm font-medium text-gray-900">
                           {product.product_name}
                         </span>
                       </div>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm text-gray-600">{product.category}</span>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-sm text-gray-600">{product.category}</span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm font-semibold text-green-600">
-                        ₱{product.retail_price}
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-sm font-semibold text-green-600">
+                        ₱{product.retail_price.toLocaleString()}
                       </span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm text-gray-600">{product.stock}</span>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-sm text-gray-600">{product.stock}</span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className={`text-xs font-semibold px-2 py-1 rounded-full ${getStatusColor(product.status)}`}>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className={`text-xs font-semibold px-2 py-1 rounded-full border ${getStatusColor(product.status)}`}>
                         {product.status}
                       </span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <div className="flex items-center space-x-1 sm:space-x-2">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
                         <button
                           onClick={() => setViewingProduct(product)}
-                          className="p-1 sm:p-2 text-blue-600 hover:text-blue-500 hover:bg-blue-100 rounded-lg transition-colors duration-200"
+                          className="p-2 text-blue-600 hover:text-blue-500 hover:bg-blue-100 rounded-lg transition-colors duration-200"
                           title="View Details"
                         >
-                          <FiEye className="w-3 h-3 sm:w-4 sm:h-4" />
+                          <FiEye className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleEditProduct(product)}
-                          className="p-1 sm:p-2 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
+                          className="p-2 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
                           title="Edit Product"
                         >
-                          <FiEdit2 className="w-3 h-3 sm:w-4 sm:h-4" />
+                          <FiEdit2 className="w-4 h-4" />
                         </button>
                         {activeTab === 'active' ? (
                           <button
                             onClick={() => setShowArchiveConfirm(product.product_code)}
-                            className="p-1 sm:p-2 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
+                            className="p-2 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
                             title="Archive Product"
                           >
-                            <FiArchive className="w-3 h-3 sm:w-4 sm:h-4" />
+                            <FiArchive className="w-4 h-4" />
                           </button>
                         ) : (
                           <button
                             onClick={() => setShowUnarchiveConfirm(product.product_code)}
-                            className="p-1 sm:p-2 text-green-600 hover:text-green-500 hover:bg-green-100 rounded-lg transition-colors duration-200"
+                            className="p-2 text-green-600 hover:text-green-500 hover:bg-green-100 rounded-lg transition-colors duration-200"
                             title="Unarchive Product"
                           >
-                            <FiArchive className="w-3 h-3 sm:w-4 sm:h-4" />
+                            <FiArchive className="w-4 h-4" />
                           </button>
                         )}
                       </div>
@@ -539,11 +551,11 @@ const Products = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={8} className="px-6 py-8 sm:py-12 text-center">
+                  <td colSpan={8} className="px-6 py-12 text-center">
                     <div className="text-amber-500">
-                      <FiPackage className="w-8 h-8 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 opacity-50" />
-                      <p className="text-base sm:text-lg font-medium">No products found</p>
-                      <p className="text-xs sm:text-sm">Try adjusting your search terms or filters</p>
+                      <FiPackage className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                      <p className="text-lg font-medium">No products found</p>
+                      <p className="text-sm">Try adjusting your search terms or filters</p>
                     </div>
                   </td>
                 </tr>
@@ -553,6 +565,160 @@ const Products = () => {
         </div>
       </div>
 
+      {/* Mobile Card View */}
+      <div className="lg:hidden space-y-4">
+        {currentProducts.length > 0 ? (
+          currentProducts.map((product) => (
+            <div 
+              key={product.product_code}
+              className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 hover:shadow-xl transition-all duration-200"
+            >
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-linear-to-r from-amber-400 to-orange-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+                    <FiPackage className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-800 text-sm">{product.product_name}</h3>
+                    <span className="text-xs text-amber-600 bg-amber-100 px-2 py-1 rounded-full">
+                      #{product.product_code}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-1">
+                  <input
+                    type="checkbox"
+                    checked={selectedProducts.includes(product.product_code)}
+                    onChange={() => toggleProductSelection(product.product_code)}
+                    className="rounded border-amber-300 text-amber-600 focus:ring-amber-500"
+                  />
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-2 gap-3 text-sm mb-3">
+                <div>
+                  <p className="text-gray-500 text-xs">Category</p>
+                  <p className="font-medium">{product.category}</p>
+                </div>
+                <div>
+                  <p className="text-gray-500 text-xs">Retail Price</p>
+                  <p className="font-semibold text-green-600">₱{product.retail_price.toLocaleString()}</p>
+                </div>
+                <div>
+                  <p className="text-gray-500 text-xs">Stock</p>
+                  <p className="font-medium">{product.stock} units</p>
+                </div>
+                <div>
+                  <p className="text-gray-500 text-xs">Status</p>
+                  <span className={`text-xs font-semibold px-2 py-1 rounded-full border ${getStatusColor(product.status)}`}>
+                    {product.status}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-3 border-t border-amber-100">
+                <div className="flex items-center space-x-2">
+                  <button
+                    onClick={() => setViewingProduct(product)}
+                    className="p-1 text-blue-600 hover:text-blue-500 hover:bg-blue-100 rounded-lg transition-colors duration-200"
+                    title="View Details"
+                  >
+                    <FiEye className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleEditProduct(product)}
+                    className="p-1 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
+                    title="Edit Product"
+                  >
+                    <FiEdit2 className="w-4 h-4" />
+                  </button>
+                </div>
+                {activeTab === 'active' ? (
+                  <button
+                    onClick={() => setShowArchiveConfirm(product.product_code)}
+                    className="p-1 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
+                    title="Archive Product"
+                  >
+                    <FiArchive className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setShowUnarchiveConfirm(product.product_code)}
+                    className="p-1 text-green-600 hover:text-green-500 hover:bg-green-100 rounded-lg transition-colors duration-200"
+                    title="Unarchive Product"
+                  >
+                    <FiArchive className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-8 text-center">
+            <div className="text-amber-500">
+              <FiPackage className="w-12 h-12 mx-auto mb-3 opacity-50" />
+              <p className="text-lg font-medium">No products found</p>
+              <p className="text-sm">Try adjusting your search terms or filters</p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Pagination */}
+      {filteredProducts.length > 0 && (
+        <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 sm:p-6 mt-4 sm:mt-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
+            <div className="text-sm text-gray-600">
+              Showing {startIndex + 1} to {Math.min(startIndex + itemsPerPage, filteredProducts.length)} of {filteredProducts.length} products
+            </div>
+            
+            <div className="flex items-center space-x-1">
+              {/* Previous Button */}
+              <button
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+                className={`p-2 rounded-lg transition-colors duration-200 ${
+                  currentPage === 1 
+                    ? 'text-gray-400 cursor-not-allowed' 
+                    : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600'
+                }`}
+              >
+                <FiChevronLeft className="w-5 h-5" />
+              </button>
+
+              {/* Page Numbers */}
+              {getPageNumbers().map((page) => (
+                <button
+                  key={page}
+                  onClick={() => handlePageChange(page)}
+                  className={`w-10 h-10 rounded-lg transition-all duration-200 font-medium ${
+                    currentPage === page
+                      ? 'bg-amber-500 text-white shadow-lg'
+                      : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600'
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+
+              {/* Next Button */}
+              <button
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className={`p-2 rounded-lg transition-colors duration-200 ${
+                  currentPage === totalPages 
+                    ? 'text-gray-400 cursor-not-allowed' 
+                    : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600'
+                }`}
+              >
+                <FiChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Rest of the modals remain the same */}
       {/* Product Form Modal */}
       {isFormOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 sm:p-4 z-50">
@@ -844,7 +1010,7 @@ const Products = () => {
           </div>
         </div>
       )}
-    </div>
+ </PageLayout>
   );
 };
 

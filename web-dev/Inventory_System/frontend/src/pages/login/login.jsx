@@ -167,7 +167,7 @@ const Login = () => {
       {/* Security notice */}
       <div className="mt-8 text-center">
         <p className="text-xs text-amber-600/70">
-          🔒 Your security is our priority. We use end-to-end encryption to protect your data.
+          Your security is our priority. We use end-to-end encryption to protect your data.
         </p>
       </div>
     </div>

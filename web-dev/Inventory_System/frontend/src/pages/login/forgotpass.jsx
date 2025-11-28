@@ -161,10 +161,8 @@ const ForgotPassword = () => {
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Header with enhanced autumn styling */}
         <div className="text-center">
-          <div className="mx-auto h-16 w-16 bg-linear-to-r from-amber-500 to-orange-600 rounded-full flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-200">
-            <span className="text-white font-bold text-2xl">?</span>
-          </div>
-          <h2 className="mt-6 text-center text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-amber-700 to-orange-800">
+          
+          <h2 className="mt-6 pb-5 text-center text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-amber-700 to-orange-800">
             Forgot Password
           </h2>
           <p className="mt-3 text-center text-lg text-amber-700 font-medium">

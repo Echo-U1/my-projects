@@ -1,24 +1,18 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { 
-  FiTruck, 
   FiSearch, 
-  FiFilter, 
   FiEdit2, 
-  FiEye,
   FiPlus,
   FiX,
   FiSave,
   FiTrash2,
-  FiHome,
+  FiMail,
+  FiPhone,
   FiUsers,
-  FiPackage,
-  FiUser,
-  FiCalendar,
-  FiDollarSign,
-  FiBox
+  FiChevronLeft,
+  FiChevronRight
 } from 'react-icons/fi';
-import './seller.css';
+import PageLayout from '../components/pageLayout';
 
 const Sellers = () => {
   // Mock data - will be replaced with API calls
@@ -27,6 +21,14 @@ const Sellers = () => {
     { seller_code: 809124, seller_name: 'Raven', email: 'raven@test.com', contact_number: '+63995445526' },
     { seller_code: 809125, seller_name: 'Kuja Kim', email: 'kujakim@example.com', contact_number: '+63991234567' },
     { seller_code: 809126, seller_name: 'Tony Stark', email: 'tony@stark.com', contact_number: '+63998877665' },
+    { seller_code: 809127, seller_name: 'Bruce Wayne', email: 'bruce@wayne.com', contact_number: '+63991122334' },
+    { seller_code: 809128, seller_name: 'Peter Parker', email: 'peter@parker.com', contact_number: '+63992233445' },
+    { seller_code: 809129, seller_name: 'Clark Kent', email: 'clark@kent.com', contact_number: '+63993344556' },
+    { seller_code: 809130, seller_name: 'Diana Prince', email: 'diana@prince.com', contact_number: '+63994455667' },
+    { seller_code: 809131, seller_name: 'Barry Allen', email: 'barry@allen.com', contact_number: '+63995566778' },
+    { seller_code: 809132, seller_name: 'Arthur Curry', email: 'arthur@curry.com', contact_number: '+63996677889' },
+    { seller_code: 809133, seller_name: 'Victor Stone', email: 'victor@stone.com', contact_number: '+63997788990' },
+    { seller_code: 809134, seller_name: 'Hal Jordan', email: 'hal@jordan.com', contact_number: '+63998899001' },
   ]);
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -38,6 +40,16 @@ const Sellers = () => {
     email: '',
     contact_number: ''
   });
+  
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
+  // Mock user data - replace with actual user data from your auth system
+  const user = {
+    name: 'John Doe',
+    email: 'john.doe@example.com',
+  };
 
   // Filter sellers based on search term
   const filteredSellers = sellers.filter(seller =>
@@ -45,6 +57,16 @@ const Sellers = () => {
     seller.seller_code.toString().includes(searchTerm) ||
     seller.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  // Pagination calculations
+  const totalPages = Math.ceil(filteredSellers.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentSellers = filteredSellers.slice(startIndex, startIndex + itemsPerPage);
+
+  // Handle page change
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
 
   // Handle form input changes
   const handleInputChange = (e) => {
@@ -99,12 +121,17 @@ const Sellers = () => {
     
     setIsFormOpen(false);
     setFormData({ seller_name: '', email: '', contact_number: '' });
+    setCurrentPage(1); // Reset to first page after adding/editing
   };
 
   // Handle delete seller
   const handleDeleteSeller = (sellerCode) => {
     setSellers(prev => prev.filter(seller => seller.seller_code !== sellerCode));
     setShowDeleteConfirm(null);
+    // Adjust current page if needed after deletion
+    if (currentSellers.length === 1 && currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
   };
 
   // Reset form
@@ -114,42 +141,29 @@ const Sellers = () => {
     setEditingSeller(null);
   };
 
-  return (
-    <div className="min-h-screen bg-linear-to-br from-amber-50 via-orange-50 to-red-50 p-4 sm:p-6 sellers-container">
-      {/* Navigationers*/}
-       <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 mb-6">
-              <div className="flex flex-wrap gap-2 sm:gap-4 justify-center sm:justify-start">
-                <Link
-                  to="/home"
-                  className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
-                >
-                  <FiHome className="w-4 h-4" />
-                  <span>Dashboard</span>
-                </Link>
-                <Link
-                  to="/products"
-                  className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
-                >
-                  <FiPackage className="w-4 h-4" />
-                  <span>Products</span>
-                </Link>
-                <Link
-                  to="/packages"
-                  className="flex items-center space-x-2 px-4 py-2 bg-amber-100 text-amber-800 rounded-lg font-semibold"
-                >
-                  <FiUsers className="w-4 h-4" />
-                  <span>Sellers</span>
-                </Link>
-                <Link
-                  to="/packages"
-                  className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
-                >
-                  <FiTruck className="w-4 h-4" />
-                  <span>Packages</span>
-                </Link>
-              </div>
-            </div>
+  // Generate page numbers for pagination
+  const getPageNumbers = () => {
+    const pages = [];
+    const maxVisiblePages = 5;
+    
+    if (totalPages <= maxVisiblePages) {
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      const startPage = Math.max(1, currentPage - 2);
+      const endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
       
+      for (let i = startPage; i <= endPage; i++) {
+        pages.push(i);
+      }
+    }
+    
+    return pages;
+  };
+
+  return (
+    <PageLayout user={user} cartItemsCount={0}>
       {/* Header Section - Mobile Optimized */}
       <div className="mb-6 sm:mb-8">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
@@ -190,80 +204,85 @@ const Sellers = () => {
               className="block w-full pl-10 sm:pl-12 pr-3 py-2 sm:py-3 border border-amber-200 rounded-xl bg-amber-50 placeholder-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all duration-200 text-sm sm:text-base"
             />
           </div>
-       
         </div>
       </div>
 
-      
-
-      {/* Sellers Table - Mobile Responsive */}
-      <div className="bg-white rounded-2xl shadow-xl border border-amber-100 overflow-hidden">
+      {/* Desktop Table View */}
+      <div className="hidden lg:block bg-white rounded-2xl shadow-xl border border-amber-100 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="bg-linear-to-r from-amber-50 to-orange-50 border-b border-amber-100">
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Seller Code
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Seller Name
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Email
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Contact
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-amber-100">
-              {filteredSellers.length > 0 ? (
-                filteredSellers.map((seller) => (
+              {currentSellers.length > 0 ? (
+                currentSellers.map((seller) => (
                   <tr 
                     key={seller.seller_code}
                     className="hover:bg-amber-50 transition-colors duration-150"
                   >
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm font-medium text-gray-900 bg-amber-100 px-2 sm:px-3 py-1 rounded-full">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-sm font-medium text-gray-900 bg-amber-100 px-3 py-1 rounded-full">
                         #{seller.seller_code}
                       </span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
-                        <div className="w-6 h-6 sm:w-8 sm:h-8 bg-linear-to-r from-amber-400 to-orange-500 rounded-full flex items-center justify-center text-white font-semibold text-xs sm:text-sm mr-2 sm:mr-3">
+                        <div className="w-8 h-8 bg-linear-to-r from-amber-400 to-orange-500 rounded-full flex items-center justify-center text-white font-semibold text-sm mr-3">
                           {seller.seller_name.charAt(0)}
                         </div>
-                        <span className="text-xs sm:text-sm font-medium text-gray-900 truncate max-w-[80px] sm:max-w-none">
-                          {seller.seller_name}
+                        <div>
+                          <span className="text-sm font-medium text-gray-900 block">
+                            {seller.seller_name}
+                          </span>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center">
+                        <FiMail className="w-4 h-4 text-gray-400 mr-2" />
+                        <span className="text-sm text-gray-600">
+                          {seller.email}
                         </span>
                       </div>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm text-gray-600 truncate max-w-[100px] sm:max-w-none block">
-                        {seller.email}
-                      </span>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center">
+                        <FiPhone className="w-4 h-4 text-gray-400 mr-2" />
+                        <span className="text-sm text-gray-600">{seller.contact_number}</span>
+                      </div>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm text-gray-600">{seller.contact_number}</span>
-                    </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <div className="flex items-center space-x-1 sm:space-x-2">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
                         <button
                           onClick={() => handleEditSeller(seller)}
-                          className="p-1 sm:p-2 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
+                          className="p-2 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
                           title="Edit Seller"
                         >
-                          <FiEdit2 className="w-3 h-3 sm:w-4 sm:h-4" />
+                          <FiEdit2 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => setShowDeleteConfirm(seller.seller_code)}
-                          className="p-1 sm:p-2 text-red-600 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors duration-200"
+                          className="p-2 text-red-600 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors duration-200"
                           title="Delete Seller"
                         >
-                          <FiTrash2 className="w-3 h-3 sm:w-4 sm:h-4" />
+                          <FiTrash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </td>
@@ -271,11 +290,11 @@ const Sellers = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} className="px-6 py-8 sm:py-12 text-center">
+                  <td colSpan={5} className="px-6 py-12 text-center">
                     <div className="text-amber-500">
-                      <FiUsers className="w-8 h-8 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 opacity-50" />
-                      <p className="text-base sm:text-lg font-medium">No sellers found</p>
-                      <p className="text-xs sm:text-sm">Try adjusting your search terms</p>
+                      <FiUsers className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                      <p className="text-lg font-medium">No sellers found</p>
+                      <p className="text-sm">Try adjusting your search terms</p>
                     </div>
                   </td>
                 </tr>
@@ -284,6 +303,121 @@ const Sellers = () => {
           </table>
         </div>
       </div>
+
+      {/* Mobile Card View */}
+      <div className="lg:hidden space-y-4">
+        {currentSellers.length > 0 ? (
+          currentSellers.map((seller) => (
+            <div 
+              key={seller.seller_code}
+              className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 hover:shadow-xl transition-all duration-200"
+            >
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-linear-to-r from-amber-400 to-orange-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+                    {seller.seller_name.charAt(0)}
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-800 text-sm">{seller.seller_name}</h3>
+                    <span className="text-xs text-amber-600 bg-amber-100 px-2 py-1 rounded-full">
+                      #{seller.seller_code}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-1">
+                  <button
+                    onClick={() => handleEditSeller(seller)}
+                    className="p-1 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
+                    title="Edit Seller"
+                  >
+                    <FiEdit2 className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => setShowDeleteConfirm(seller.seller_code)}
+                    className="p-1 text-red-600 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors duration-200"
+                    title="Delete Seller"
+                  >
+                    <FiTrash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+              
+              <div className="space-y-2">
+                <div className="flex items-center text-sm text-gray-600">
+                  <FiMail className="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" />
+                  <span className="truncate">{seller.email}</span>
+                </div>
+                <div className="flex items-center text-sm text-gray-600">
+                  <FiPhone className="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" />
+                  <span>{seller.contact_number}</span>
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-8 text-center">
+            <div className="text-amber-500">
+              <FiUsers className="w-12 h-12 mx-auto mb-3 opacity-50" />
+              <p className="text-lg font-medium">No sellers found</p>
+              <p className="text-sm">Try adjusting your search terms</p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Pagination */}
+      {filteredSellers.length > 0 && (
+        <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 sm:p-6 mt-4 sm:mt-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
+            <div className="text-sm text-gray-600">
+              Showing {startIndex + 1} to {Math.min(startIndex + itemsPerPage, filteredSellers.length)} of {filteredSellers.length} sellers
+            </div>
+            
+            <div className="flex items-center space-x-1">
+              {/* Previous Button */}
+              <button
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+                className={`p-2 rounded-lg transition-colors duration-200 ${
+                  currentPage === 1 
+                    ? 'text-gray-400 cursor-not-allowed' 
+                    : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600'
+                }`}
+              >
+                <FiChevronLeft className="w-5 h-5" />
+              </button>
+
+              {/* Page Numbers */}
+              {getPageNumbers().map((page) => (
+                <button
+                  key={page}
+                  onClick={() => handlePageChange(page)}
+                  className={`w-10 h-10 rounded-lg transition-all duration-200 font-medium ${
+                    currentPage === page
+                      ? 'bg-amber-500 text-white shadow-lg'
+                      : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600'
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+
+              {/* Next Button */}
+              <button
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className={`p-2 rounded-lg transition-colors duration-200 ${
+                  currentPage === totalPages 
+                    ? 'text-gray-400 cursor-not-allowed' 
+                    : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600'
+                }`}
+              >
+                <FiChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Seller Form Modal - Mobile Optimized */}
       {isFormOpen && (
@@ -397,7 +531,7 @@ const Sellers = () => {
 
             <div className="p-4 sm:p-6">
               <p className="text-gray-600 mb-4 text-sm sm:text-base">
-                Are you sure you want to delete this seller? This action cannot be undone.
+                Are you sure you want to delete this seller? This action cannot be undone and all seller data will be permanently removed.
               </p>
               <div className="flex space-x-2 sm:space-x-3">
                 <button
@@ -410,14 +544,14 @@ const Sellers = () => {
                   onClick={() => handleDeleteSeller(showDeleteConfirm)}
                   className="flex-1 px-3 sm:px-4 py-2 sm:py-3 bg-linear-to-r from-red-500 to-pink-600 text-white rounded-xl font-semibold hover:from-red-600 hover:to-pink-700 transform hover:scale-105 transition-all duration-200 text-sm sm:text-base"
                 >
-                  Delete
+                  Delete Seller
                 </button>
               </div>
             </div>
           </div>
         </div>
       )}
-    </div>
+    </PageLayout>
   );
 };
 

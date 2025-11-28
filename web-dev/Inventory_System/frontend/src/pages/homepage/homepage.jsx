@@ -1,25 +1,21 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { 
   FiPackage, 
   FiAlertTriangle, 
   FiTruck, 
   FiDollarSign,
   FiFilter,
-  FiPlus,
-  FiUsers,
-  FiBarChart2,
+  FiBell,
   FiEye,
   FiCalendar,
   FiTrendingUp,
-  FiBell,
-  FiShoppingBag
+  FiBarChart2
 } from 'react-icons/fi';
 import { 
   HiOutlineExclamationCircle,
-  HiOutlineShoppingBag,
   HiOutlineCube
 } from 'react-icons/hi';
+import PageLayout from '../components/pageLayout';
 import './homepage.css';
 
 const Home = () => {
@@ -36,7 +32,7 @@ const Home = () => {
   const [recentActivities] = useState([
     { id: 1, action: 'Product Updated', item: 'Buldok Noodles', user: 'Admin', time: '2 hours ago', icon: <HiOutlineCube className="text-blue-500" /> },
     { id: 2, action: 'Package Received', item: 'Red Shoes', user: 'Admin', time: '4 hours ago', icon: <FiTruck className="text-green-500" /> },
-    { id: 3, action: 'New Product Added', item: 'Green Tea', user: 'Admin', time: '1 day ago', icon: <FiPlus className="text-amber-500" /> },
+    { id: 3, action: 'New Product Added', item: 'Green Tea', user: 'Admin', time: '1 day ago', icon: <FiPackage className="text-amber-500" /> },
     { id: 4, action: 'Low Stock Alert', item: 'Picture Frame', user: 'System', time: '1 day ago', icon: <FiAlertTriangle className="text-red-500" /> }
   ]);
 
@@ -44,6 +40,12 @@ const Home = () => {
     { id: 1, type: 'low-stock', message: 'Products are running low on stock', count: 5, icon: <FiAlertTriangle /> },
     { id: 2, type: 'expiry', message: 'Products expiring in 30 days', count: 3, icon: <FiCalendar /> }
   ]);
+
+  // Mock user data - replace with actual user data from your auth system
+  const user = {
+    name: 'John Doe',
+    email: 'john.doe@example.com',
+  };
 
   // Stat Card Component
   const StatCard = ({ title, value, icon, trend, color, alert = false }) => {
@@ -113,28 +115,6 @@ const Home = () => {
           </p>
         </div>
       </div>
-    );
-  };
-
-  // Quick Action Button Component
-  const QuickActionButton = ({ icon, label, color, onClick }) => {
-    const colorClasses = {
-      amber: 'bg-amber-500 hover:bg-amber-600 border-amber-400',
-      orange: 'bg-orange-500 hover:bg-orange-600 border-orange-400',
-      red: 'bg-red-500 hover:bg-red-600 border-red-400',
-      green: 'bg-green-500 hover:bg-green-600 border-green-400'
-    };
-
-    return (
-      <button
-        onClick={onClick}
-        className={`${colorClasses[color]} text-white rounded-xl p-4 flex flex-col items-center justify-center space-y-2 transform hover:scale-105 transition-all duration-200 shadow-md hover:shadow-lg border`}
-      >
-        <div className="p-2 bg-white/20 rounded-lg">
-          {icon}
-        </div>
-        <span className="text-sm font-medium text-center">{label}</span>
-      </button>
     );
   };
 
@@ -222,185 +202,150 @@ const Home = () => {
   };
 
   return (
-    
-    <div className="min-h-screen bg-linear-to-br from-amber-50 via-orange-50 to-red-50 p-6 home-container ">
-      {/* Header Section */}
-      <header className="mb-8">
-        <div className="flex justify-between items-start">
-          <div>
-            <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-amber-700 to-orange-800 pb-5">
-              Inventory Management Sstem
-            </h1>
-            <p className="text-amber-700 mt-2 text-lg">
-              Welcome back! Here's what's happening with your inventory today.
-            </p>
+    <PageLayout user={user}>
+      <div className="min-h-screen bg-linear-to-br from-amber-50 via-orange-50 to-red-50 p-6 home-container">
+        {/* Header Section */}
+        <header className="mb-8">
+          <div className="flex justify-between items-start">
+            <div>
+              <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-linear-to-r from-amber-700 to-orange-800 pb-5">
+                Inventory Management System
+              </h1>
+              <p className="text-amber-700 mt-2 text-lg">
+                Welcome back! Here's what's happening with your inventory today.
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="text-amber-600 font-semibold">{new Date().toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+              })}</p>
+            </div>
           </div>
-          <div className="text-right">
-            <p className="text-amber-600 font-semibold">{new Date().toLocaleDateString('en-US', { 
-              weekday: 'long', 
-              year: 'numeric', 
-              month: 'long', 
-              day: 'numeric' 
-            })}</p>
+
+          {/* Quick Stats Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+            <StatCard 
+              title="Total Products" 
+              value={dashboardData.totalProducts} 
+              icon={<FiPackage className="w-6 h-6" />}
+              trend="+12%"
+              color="blue"
+            />
+            <StatCard 
+              title="Low Stock Items" 
+              value={dashboardData.lowStockItems} 
+              icon={<FiAlertTriangle className="w-6 h-6" />}
+              trend="Attention"
+              color="red"
+              alert
+            />
+            <StatCard 
+              title="Pending Packages" 
+              value={dashboardData.pendingPackages} 
+              icon={<FiTruck className="w-6 h-6" />}
+              trend="-2"
+              color="amber"
+            />
+            <StatCard 
+              title="Today's Sales" 
+              value={`₱${dashboardData.todaysSales.toLocaleString()}`} 
+              icon={<FiDollarSign className="w-6 h-6" />}
+              trend="+8%"
+              color="green"
+            />
+          </div>
+        </header>
+
+        {/* Main Dashboard Grid */}
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+          
+          <div className="xl:col-span-2 space-y-8">
+          
+            <div className="bg-white rounded-2xl shadow-xl border border-amber-100 p-6">
+              <div className="flex justify-between items-center mb-6">
+                <div className="flex items-center space-x-3">
+                  <HiOutlineCube className="w-6 h-6 text-amber-600" />
+                  <h2 className="text-2xl font-bold text-gray-800">Product Stock Levels</h2>
+                </div>
+                <ExpiryFilter />
+              </div>
+              <div className="h-64 bg-linear-to-br from-amber-50 to-orange-100 rounded-lg flex items-center justify-center border-2 border-dashed border-amber-200">
+                <div className="text-center">
+                  <FiBarChart2 className="w-12 h-12 text-amber-400 mx-auto mb-3" />
+                  <p className="text-amber-600 text-lg font-medium">Stock Chart Visualization</p>
+                  <p className="text-amber-500 text-sm">Chart will be implemented here</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Sales Overview Card */}
+            <div className="bg-white rounded-2xl shadow-xl border border-amber-100 p-6">
+              <div className="flex items-center space-x-3 mb-6">
+                <FiTrendingUp className="w-6 h-6 text-green-600" />
+                <h2 className="text-2xl font-bold text-gray-800">Sales Overview</h2>
+              </div>
+              <div className="h-48 bg-linear-to-br from-green-50 to-emerald-100 rounded-lg flex items-center justify-center border-2 border-dashed border-green-200">
+                <div className="text-center">
+                  <FiDollarSign className="w-10 h-10 text-green-400 mx-auto mb-2" />
+                  <p className="text-green-600 text-lg font-medium">Sales Chart</p>
+                  <p className="text-green-500 text-sm">Revenue visualization</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Activity & Alerts */}
+          <div className="space-y-8">
+            {/* Recent Activity Card */}
+            <div className="bg-white rounded-2xl shadow-xl border border-amber-100 p-6">
+              <div className="flex items-center space-x-3 mb-6">
+                <FiBell className="w-6 h-6 text-amber-600" />
+                <h2 className="text-2xl font-bold text-gray-800">Recent Activity</h2>
+              </div>
+              <div className="space-y-4 max-h-96 overflow-y-auto activity-feed">
+                {recentActivities.map(activity => (
+                  <ActivityItem key={activity.id} activity={activity} />
+                ))}
+              </div>
+              <button className="w-full mt-4 text-amber-600 hover:text-amber-500 font-semibold text-sm py-2 flex items-center justify-center group">
+                View All Activity
+                <FiEye className="ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </div>
+
+            {/* System Alerts Card */}
+            <div className="bg-white rounded-2xl shadow-xl border border-amber-100 p-6">
+              <div className="flex items-center space-x-3 mb-6">
+                <HiOutlineExclamationCircle className="w-6 h-6 text-red-600" />
+                <h2 className="text-2xl font-bold text-gray-800">System Alerts</h2>
+              </div>
+              <div className="space-y-4">
+                {systemAlerts.map(alert => (
+                  <AlertItem key={alert.id} alert={alert} />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Quick Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
-          <StatCard 
-            title="Total Products" 
-            value={dashboardData.totalProducts} 
-            icon={<FiPackage className="w-6 h-6" />}
-            trend="+12%"
-            color="blue"
+        {/* Recent Items */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+          <RecentItemsSection 
+            type="products" 
+            icon={<HiOutlineCube className="w-6 h-6" />}
+            title="Recent Products"
           />
-          <StatCard 
-            title="Low Stock Items" 
-            value={dashboardData.lowStockItems} 
-            icon={<FiAlertTriangle className="w-6 h-6" />}
-            trend="Attention"
-            color="red"
-            alert
-          />
-          <StatCard 
-            title="Pending Packages" 
-            value={dashboardData.pendingPackages} 
+          <RecentItemsSection 
+            type="packages" 
             icon={<FiTruck className="w-6 h-6" />}
-            trend="-2"
-            color="amber"
-          />
-          <StatCard 
-            title="Today's Sales" 
-            value={`₱${dashboardData.todaysSales.toLocaleString()}`} 
-            icon={<FiDollarSign className="w-6 h-6" />}
-            trend="+8%"
-            color="green"
+            title="Recent Packages"
           />
         </div>
-      </header>
-
-      {/* Main Dashboard Grid */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        
-        <div className="xl:col-span-2 space-y-8">
-        
-          <div className="bg-white rounded-2xl shadow-xl border border-amber-100 p-6">
-            <div className="flex justify-between items-center mb-6">
-              <div className="flex items-center space-x-3">
-                <HiOutlineCube className="w-6 h-6 text-amber-600" />
-                <h2 className="text-2xl font-bold text-gray-800">Product Stock Levels</h2>
-              </div>
-              <ExpiryFilter />
-            </div>
-            <div className="h-64 bg-linear-to-br from-amber-50 to-orange-100 rounded-lg flex items-center justify-center border-2 border-dashed border-amber-200">
-              <div className="text-center">
-                <FiBarChart2 className="w-12 h-12 text-amber-400 mx-auto mb-3" />
-                <p className="text-amber-600 text-lg font-medium">Stock Chart Visualization</p>
-                <p className="text-amber-500 text-sm">Chart will be implemented here</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Sales Overview Card */}
-          <div className="bg-white rounded-2xl shadow-xl border border-amber-100 p-6">
-            <div className="flex items-center space-x-3 mb-6">
-              <FiTrendingUp className="w-6 h-6 text-green-600" />
-              <h2 className="text-2xl font-bold text-gray-800">Sales Overview</h2>
-            </div>
-            <div className="h-48 bg-linear-to-br from-green-50 to-emerald-100 rounded-lg flex items-center justify-center border-2 border-dashed border-green-200">
-              <div className="text-center">
-                <FiDollarSign className="w-10 h-10 text-green-400 mx-auto mb-2" />
-                <p className="text-green-600 text-lg font-medium">Sales Chart</p>
-                <p className="text-green-500 text-sm">Revenue visualization</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        {/* Activity & Quick Actions */}
-
-        <div className="space-y-8">
-          {/* Recent Activity Card */}
-          <div className="bg-white rounded-2xl shadow-xl border border-amber-100 p-6">
-            <div className="flex items-center space-x-3 mb-6">
-              <FiBell className="w-6 h-6 text-amber-600" />
-              <h2 className="text-2xl font-bold text-gray-800">Recent Activity</h2>
-            </div>
-            <div className="space-y-4 max-h-96 overflow-y-auto activity-feed">
-              {recentActivities.map(activity => (
-                <ActivityItem key={activity.id} activity={activity} />
-              ))}
-            </div>
-            <button className="w-full mt-4 text-amber-600 hover:text-amber-500 font-semibold text-sm py-2 flex items-center justify-center group">
-              View All Activity
-              <FiEye className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </button>
-          </div>
-
-          {/* Quick Actions Card */}
-          <div className="bg-white rounded-2xl shadow-xl border border-amber-100 p-6">
-            <div className="flex items-center space-x-3 mb-6">
-              <HiOutlineShoppingBag className="w-6 h-6 text-amber-600" />
-              <h2 className="text-2xl font-bold text-gray-800">Quick Actions</h2>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <QuickActionButton 
-                icon={<FiPlus className="w-5 h-5" />}
-                label="Add Product" 
-                color="amber" 
-                onClick={() => console.log('Add Product')}
-              />
-              <QuickActionButton 
-                icon={<FiPackage className="w-5 h-5" />}
-                label="Add Package" 
-                color="orange" 
-                onClick={() => console.log('Add Package')}
-              />
-              <QuickActionButton 
-                icon={<FiUsers className="w-5 h-5" />}
-                label="Add Seller" 
-                color="red" 
-                onClick={() => console.log('Add Seller')}
-              />
-              <QuickActionButton 
-                icon={<FiBarChart2 className="w-5 h-5" />}
-                label="View Reports" 
-                color="green" 
-                onClick={() => console.log('View Reports')}
-              />
-            </div>
-          </div>
-
-          {/* System Alerts Card */}
-          <div className="bg-white rounded-2xl shadow-xl border border-amber-100 p-6">
-            <div className="flex items-center space-x-3 mb-6">
-              <HiOutlineExclamationCircle className="w-6 h-6 text-red-600" />
-              <h2 className="text-2xl font-bold text-gray-800">System Alerts</h2>
-            </div>
-            <div className="space-y-4">
-              {systemAlerts.map(alert => (
-                <AlertItem key={alert.id} alert={alert} />
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
-
-      {/* Recent Items */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
-        <RecentItemsSection 
-          type="products" 
-          icon={<HiOutlineCube className="w-6 h-6" />}
-          title="Recent Products"
-        />
-        <RecentItemsSection 
-          type="packages" 
-          icon={<FiTruck className="w-6 h-6" />}
-          title="Recent Packages"
-        />
-      </div>
-    </div>
+    </PageLayout>
   );
 };
 

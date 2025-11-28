@@ -1,24 +1,19 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { 
   FiTruck, 
   FiSearch, 
-  FiFilter, 
   FiEdit2, 
   FiEye,
   FiPlus,
   FiX,
   FiSave,
   FiTrash2,
-  FiHome,
-  FiUsers,
-  FiPackage,
   FiUser,
-  FiCalendar,
-  FiDollarSign,
-  FiBox
+  FiBox,
+  FiChevronLeft,
+  FiChevronRight
 } from 'react-icons/fi';
-import './package.css';
+import PageLayout from '../components/pageLayout';
 
 const Packages = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -28,6 +23,10 @@ const Packages = () => {
   const [viewingPackage, setViewingPackage] = useState(null);
   const [editingPackage, setEditingPackage] = useState(null);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(null);
+  
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   // Mock data - will be replaced with API calls
   const [packages, setPackages] = useState([
@@ -78,7 +77,18 @@ const Packages = () => {
       price: 45000.00,
       package_size: 'Large',
       status: 'Received'
-    }
+    },
+    // Add more packages to demonstrate pagination
+    { package_code: 'PKG001', seller_code: 809127, seller_name: 'Bruce Wayne', package_name: 'Batmobile', buyer_name: 'Clark Kent', description: 'High-tech vehicle', dropoff_date: '2025-12-25', price: 2500000, package_size: 'Large', status: 'Not Received' },
+    { package_code: 'PKG002', seller_code: 809128, seller_name: 'Peter Parker', package_name: 'Web Fluid', buyer_name: 'Miles Morales', description: 'Special web-shooter fluid', dropoff_date: '2025-11-30', price: 500, package_size: 'Small', status: 'Received' },
+    { package_code: 'PKG003', seller_code: 809129, seller_name: 'Clark Kent', package_name: 'Kryptonite', buyer_name: 'Lex Luthor', description: 'Green mineral sample', dropoff_date: '2025-10-20', price: 10000, package_size: 'Small', status: 'Not Received' },
+    { package_code: 'PKG004', seller_code: 809130, seller_name: 'Diana Prince', package_name: 'Lasso of Truth', buyer_name: 'Bruce Wayne', description: 'Magical golden lasso', dropoff_date: '2025-12-15', price: 75000, package_size: 'Medium', status: 'Received' },
+    { package_code: 'PKG005', seller_code: 809131, seller_name: 'Barry Allen', package_name: 'Running Shoes', buyer_name: 'Wally West', description: 'High-speed running shoes', dropoff_date: '2025-11-10', price: 1200, package_size: 'Small', status: 'Not Received' },
+    { package_code: 'PKG006', seller_code: 809132, seller_name: 'Arthur Curry', package_name: 'Trident', buyer_name: 'Mera', description: 'Royal trident', dropoff_date: '2025-12-20', price: 50000, package_size: 'Large', status: 'Received' },
+    { package_code: 'PKG007', seller_code: 809133, seller_name: 'Victor Stone', package_name: 'Mother Box', buyer_name: 'Silas Stone', description: 'Advanced alien technology', dropoff_date: '2025-11-05', price: 100000, package_size: 'Medium', status: 'Not Received' },
+    { package_code: 'PKG008', seller_code: 809134, seller_name: 'Hal Jordan', package_name: 'Power Battery', buyer_name: 'John Stewart', description: 'Green lantern power source', dropoff_date: '2025-12-10', price: 25000, package_size: 'Medium', status: 'Received' },
+    { package_code: 'PKG009', seller_code: 809135, seller_name: 'Joker', package_name: 'Laughing Gas', buyer_name: 'Harley Quinn', description: 'Special formula', dropoff_date: '2025-10-25', price: 800, package_size: 'Small', status: 'Not Received' },
+    { package_code: 'PKG010', seller_code: 809136, seller_name: 'Harley Quinn', package_name: 'Baseball Bat', buyer_name: 'Poison Ivy', description: 'Custom painted bat', dropoff_date: '2025-11-15', price: 150, package_size: 'Medium', status: 'Received' },
   ]);
 
   const [formData, setFormData] = useState({
@@ -95,6 +105,12 @@ const Packages = () => {
   const statusOptions = ['All', 'Received', 'Not Received'];
   const sizeOptions = ['All', 'Small', 'Medium', 'Large'];
 
+  // Mock user data - replace with actual user data from your auth system
+  const user = {
+    name: 'John Doe',
+    email: 'john.doe@example.com',
+  };
+
   // Filter packages based on search term, status, and size
   const filteredPackages = packages.filter(pkg => {
     const matchesSearch = pkg.package_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -106,6 +122,37 @@ const Packages = () => {
     
     return matchesSearch && matchesStatus && matchesSize;
   });
+
+  // Pagination calculations
+  const totalPages = Math.ceil(filteredPackages.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentPackages = filteredPackages.slice(startIndex, startIndex + itemsPerPage);
+
+  // Handle page change
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
+
+  // Generate page numbers for pagination
+  const getPageNumbers = () => {
+    const pages = [];
+    const maxVisiblePages = 5;
+    
+    if (totalPages <= maxVisiblePages) {
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      const startPage = Math.max(1, currentPage - 2);
+      const endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+      
+      for (let i = startPage; i <= endPage; i++) {
+        pages.push(i);
+      }
+    }
+    
+    return pages;
+  };
 
   // Handle form input changes
   const handleInputChange = (e) => {
@@ -159,7 +206,7 @@ const Packages = () => {
           ? { 
               ...pkg, 
               ...formData,
-              seller_name: getSellerName(formData.seller_code) // Update seller name if code changes
+              seller_name: getSellerName(formData.seller_code)
             }
           : pkg
       ));
@@ -184,6 +231,7 @@ const Packages = () => {
       package_size: 'Small',
       status: 'Not Received'
     });
+    setCurrentPage(1); // Reset to first page after adding/editing
   };
 
   // Helper function to get seller name from code (mock implementation)
@@ -192,7 +240,17 @@ const Packages = () => {
       809123: 'Ghost of Sparta',
       809124: 'Raven',
       809125: 'Kuja Kim',
-      809126: 'Tony Stark'
+      809126: 'Tony Stark',
+      809127: 'Bruce Wayne',
+      809128: 'Peter Parker',
+      809129: 'Clark Kent',
+      809130: 'Diana Prince',
+      809131: 'Barry Allen',
+      809132: 'Arthur Curry',
+      809133: 'Victor Stone',
+      809134: 'Hal Jordan',
+      809135: 'Joker',
+      809136: 'Harley Quinn'
     };
     return sellers[sellerCode] || 'Unknown Seller';
   };
@@ -201,6 +259,10 @@ const Packages = () => {
   const handleDeletePackage = (packageCode) => {
     setPackages(prev => prev.filter(pkg => pkg.package_code !== packageCode));
     setShowDeleteConfirm(null);
+    // Adjust current page if needed after deletion
+    if (currentPackages.length === 1 && currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
   };
 
   // Reset form
@@ -246,40 +308,7 @@ const Packages = () => {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-amber-50 via-orange-50 to-red-50 p-4 sm:p-6 packages-container">
-      {/* Navigation Bar */}
-      <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 mb-6">
-        <div className="flex flex-wrap gap-2 sm:gap-4 justify-center sm:justify-start">
-          <Link
-            to="/home"
-            className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
-          >
-            <FiHome className="w-4 h-4" />
-            <span>Dashboard</span>
-          </Link>
-          <Link
-            to="/products"
-            className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
-          >
-            <FiPackage className="w-4 h-4" />
-            <span>Products</span>
-          </Link>
-          <Link
-            to="/sellers"
-            className="flex items-center space-x-2 px-4 py-2 text-amber-700 hover:bg-amber-50 rounded-lg transition-colors duration-200"
-          >
-            <FiUsers className="w-4 h-4" />
-            <span>Sellers</span>
-          </Link>
-          <Link
-            to="/packages"
-            className="flex items-center space-x-2 px-4 py-2 bg-amber-100 text-amber-800 rounded-lg font-semibold"
-          >
-            <FiTruck className="w-4 h-4" />
-            <span>Packages</span>
-          </Link>
-        </div>
-      </div>
+    <PageLayout user={user}>
       {/* Header Section */}
       <div className="mb-6 sm:mb-8">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
@@ -303,8 +332,6 @@ const Packages = () => {
         </div>
       </div>
 
-      
-
       {/* Search and Filter Bar */}
       <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 sm:p-6 mb-4 sm:mb-6">
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between items-center">
@@ -323,7 +350,7 @@ const Packages = () => {
           <div className="flex space-x-2 sm:space-x-3 w-full sm:w-auto">
             <select
               value={selectedStatus}
-              onChange={(e) => setSelectedStatus(e.target.value)}
+              onChange={(e) => { setSelectedStatus(e.target.value); setCurrentPage(1); }}
               className="px-3 sm:px-4 py-2 sm:py-3 border border-amber-200 rounded-xl bg-white text-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all duration-200 text-sm sm:text-base w-full sm:w-auto"
             >
               {statusOptions.map(status => (
@@ -332,7 +359,7 @@ const Packages = () => {
             </select>
             <select
               value={selectedSize}
-              onChange={(e) => setSelectedSize(e.target.value)}
+              onChange={(e) => { setSelectedSize(e.target.value); setCurrentPage(1); }}
               className="px-3 sm:px-4 py-2 sm:py-3 border border-amber-200 rounded-xl bg-white text-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all duration-200 text-sm sm:text-base w-full sm:w-auto"
             >
               {sizeOptions.map(size => (
@@ -343,60 +370,60 @@ const Packages = () => {
         </div>
       </div>
 
-      {/* Packages Table */}
-      <div className="bg-white rounded-2xl shadow-xl border border-amber-100 overflow-hidden">
+      {/* Desktop Table View */}
+      <div className="hidden lg:block bg-white rounded-2xl shadow-xl border border-amber-100 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="bg-linear-to-r from-amber-50 to-orange-50 border-b border-amber-100">
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Package Code
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Seller
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Package Name
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Buyer
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Drop-off Date
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Price
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Size
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-amber-800 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-amber-100">
-              {filteredPackages.length > 0 ? (
-                filteredPackages.map((pkg) => (
+              {currentPackages.length > 0 ? (
+                currentPackages.map((pkg) => (
                   <tr 
                     key={pkg.package_code}
                     className="hover:bg-amber-50 transition-colors duration-150"
                   >
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm font-medium text-gray-900 bg-amber-100 px-2 sm:px-3 py-1 rounded-full">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-sm font-medium text-gray-900 bg-amber-100 px-3 py-1 rounded-full">
                         {pkg.package_code}
                       </span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
-                        <div className="w-6 h-6 sm:w-8 sm:h-8 bg-linear-to-r from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold text-xs sm:text-sm mr-2 sm:mr-3">
-                          <FiUser className="w-3 h-3 sm:w-4 sm:h-4" />
+                        <div className="w-8 h-8 bg-linear-to-r from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold text-sm mr-3">
+                          <FiUser className="w-4 h-4" />
                         </div>
                         <div>
-                          <span className="text-xs sm:text-sm font-medium text-gray-900 block">
+                          <span className="text-sm font-medium text-gray-900 block">
                             {pkg.seller_name}
                           </span>
                           <span className="text-xs text-gray-500">
@@ -405,56 +432,56 @@ const Packages = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm font-medium text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-sm font-medium text-gray-900">
                         {pkg.package_name}
                       </span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm text-gray-600">{pkg.buyer_name}</span>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-sm text-gray-600">{pkg.buyer_name}</span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm text-gray-600">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-sm text-gray-600">
                         {formatDate(pkg.dropoff_date)}
                       </span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <span className="text-xs sm:text-sm font-semibold text-green-600">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-sm font-semibold text-green-600">
                         ₱{pkg.price.toLocaleString()}
                       </span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`text-xs font-semibold px-2 py-1 rounded-full border ${getSizeColor(pkg.package_size)}`}>
                         {pkg.package_size}
                       </span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`text-xs font-semibold px-2 py-1 rounded-full border ${getStatusColor(pkg.status)}`}>
                         {pkg.status}
                       </span>
                     </td>
-                    <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
-                      <div className="flex items-center space-x-1 sm:space-x-2">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center space-x-2">
                         <button
                           onClick={() => setViewingPackage(pkg)}
-                          className="p-1 sm:p-2 text-blue-600 hover:text-blue-500 hover:bg-blue-100 rounded-lg transition-colors duration-200"
+                          className="p-2 text-blue-600 hover:text-blue-500 hover:bg-blue-100 rounded-lg transition-colors duration-200"
                           title="View Details"
                         >
-                          <FiEye className="w-3 h-3 sm:w-4 sm:h-4" />
+                          <FiEye className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleEditPackage(pkg)}
-                          className="p-1 sm:p-2 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
+                          className="p-2 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
                           title="Edit Package"
                         >
-                          <FiEdit2 className="w-3 h-3 sm:w-4 sm:h-4" />
+                          <FiEdit2 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => setShowDeleteConfirm(pkg.package_code)}
-                          className="p-1 sm:p-2 text-red-600 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors duration-200"
+                          className="p-2 text-red-600 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors duration-200"
                           title="Delete Package"
                         >
-                          <FiTrash2 className="w-3 h-3 sm:w-4 sm:h-4" />
+                          <FiTrash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </td>
@@ -462,11 +489,11 @@ const Packages = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={9} className="px-6 py-8 sm:py-12 text-center">
+                  <td colSpan={9} className="px-6 py-12 text-center">
                     <div className="text-amber-500">
-                      <FiTruck className="w-8 h-8 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 opacity-50" />
-                      <p className="text-base sm:text-lg font-medium">No packages found</p>
-                      <p className="text-xs sm:text-sm">Try adjusting your search terms or filters</p>
+                      <FiTruck className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                      <p className="text-lg font-medium">No packages found</p>
+                      <p className="text-sm">Try adjusting your search terms or filters</p>
                     </div>
                   </td>
                 </tr>
@@ -475,6 +502,159 @@ const Packages = () => {
           </table>
         </div>
       </div>
+
+      {/* Mobile Card View */}
+      <div className="lg:hidden space-y-4">
+        {currentPackages.length > 0 ? (
+          currentPackages.map((pkg) => (
+            <div 
+              key={pkg.package_code}
+              className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 hover:shadow-xl transition-all duration-200"
+            >
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-linear-to-r from-amber-400 to-orange-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+                    <FiTruck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-800 text-sm">{pkg.package_name}</h3>
+                    <span className="text-xs text-amber-600 bg-amber-100 px-2 py-1 rounded-full">
+                      #{pkg.package_code}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-2 gap-3 text-sm mb-3">
+                <div>
+                  <p className="text-gray-500 text-xs">Seller</p>
+                  <p className="font-medium">{pkg.seller_name}</p>
+                  <p className="text-xs text-gray-500">#{pkg.seller_code}</p>
+                </div>
+                <div>
+                  <p className="text-gray-500 text-xs">Buyer</p>
+                  <p className="font-medium">{pkg.buyer_name}</p>
+                </div>
+                <div>
+                  <p className="text-gray-500 text-xs">Drop-off Date</p>
+                  <p className="font-medium">{formatDate(pkg.dropoff_date)}</p>
+                </div>
+                <div>
+                  <p className="text-gray-500 text-xs">Price</p>
+                  <p className="font-semibold text-green-600">₱{pkg.price.toLocaleString()}</p>
+                </div>
+                <div>
+                  <p className="text-gray-500 text-xs">Size</p>
+                  <span className={`text-xs font-semibold px-2 py-1 rounded-full border ${getSizeColor(pkg.package_size)}`}>
+                    {pkg.package_size}
+                  </span>
+                </div>
+                <div>
+                  <p className="text-gray-500 text-xs">Status</p>
+                  <span className={`text-xs font-semibold px-2 py-1 rounded-full border ${getStatusColor(pkg.status)}`}>
+                    {pkg.status}
+                  </span>
+                </div>
+              </div>
+
+              {pkg.description && (
+                <div className="mb-3">
+                  <p className="text-gray-500 text-xs mb-1">Description</p>
+                  <p className="text-sm text-gray-700 bg-amber-50 p-2 rounded-lg">{pkg.description}</p>
+                </div>
+              )}
+
+              <div className="flex items-center justify-between pt-3 border-t border-amber-100">
+                <div className="flex items-center space-x-2">
+                  <button
+                    onClick={() => setViewingPackage(pkg)}
+                    className="p-1 text-blue-600 hover:text-blue-500 hover:bg-blue-100 rounded-lg transition-colors duration-200"
+                    title="View Details"
+                  >
+                    <FiEye className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleEditPackage(pkg)}
+                    className="p-1 text-amber-600 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors duration-200"
+                    title="Edit Package"
+                  >
+                    <FiEdit2 className="w-4 h-4" />
+                  </button>
+                </div>
+                <button
+                  onClick={() => setShowDeleteConfirm(pkg.package_code)}
+                  className="p-1 text-red-600 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors duration-200"
+                  title="Delete Package"
+                >
+                  <FiTrash2 className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-8 text-center">
+            <div className="text-amber-500">
+              <FiTruck className="w-12 h-12 mx-auto mb-3 opacity-50" />
+              <p className="text-lg font-medium">No packages found</p>
+              <p className="text-sm">Try adjusting your search terms or filters</p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Pagination */}
+      {filteredPackages.length > 0 && (
+        <div className="bg-white rounded-2xl shadow-lg border border-amber-100 p-4 sm:p-6 mt-4 sm:mt-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
+            <div className="text-sm text-gray-600">
+              Showing {startIndex + 1} to {Math.min(startIndex + itemsPerPage, filteredPackages.length)} of {filteredPackages.length} packages
+            </div>
+            
+            <div className="flex items-center space-x-1">
+              {/* Previous Button */}
+              <button
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+                className={`p-2 rounded-lg transition-colors duration-200 ${
+                  currentPage === 1 
+                    ? 'text-gray-400 cursor-not-allowed' 
+                    : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600'
+                }`}
+              >
+                <FiChevronLeft className="w-5 h-5" />
+              </button>
+
+              {/* Page Numbers */}
+              {getPageNumbers().map((page) => (
+                <button
+                  key={page}
+                  onClick={() => handlePageChange(page)}
+                  className={`w-10 h-10 rounded-lg transition-all duration-200 font-medium ${
+                    currentPage === page
+                      ? 'bg-amber-500 text-white shadow-lg'
+                      : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600'
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+
+              {/* Next Button */}
+              <button
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className={`p-2 rounded-lg transition-colors duration-200 ${
+                  currentPage === totalPages 
+                    ? 'text-gray-400 cursor-not-allowed' 
+                    : 'text-gray-600 hover:bg-amber-50 hover:text-amber-600'
+                }`}
+              >
+                <FiChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Package Form Modal */}
       {isFormOpen && (
@@ -753,7 +933,8 @@ const Packages = () => {
           </div>
         </div>
       )}
-    </div>
+    
+    </PageLayout>
   );
 };
 
