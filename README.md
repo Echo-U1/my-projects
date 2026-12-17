@@ -10,6 +10,7 @@ Each project keeps its **original commit history** from the repository it came f
 |---|---|---|---|
 | [Malignos](game-dev/Malignos) | Godot | Nov–Dec 2025 | Team project; originally `ECHO1804/Malignos` |
 | [GameDes](game-dev/GameDes) | Godot, Photoshop | Aug–Oct 2025 | Game Design class work and art assets; originally `ECHO1804/GameDes` |
+| [HUD_GRP3 — *The Undead King*](game-dev/GameDes/HUD_GRP3) | Godot (GDScript) | Oct 2025 | Game Design midterm group project (player, enemy, HUD, level); history from `Iamjhelo28/Midterm-GAMDES1` plus later local work |
 
 ## Web Development
 
