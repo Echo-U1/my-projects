@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://wloe2genn5ua"]
+
+[ext_resource type="Script" uid="uid://dgl13jciikuul" path="res://spawn.gd" id="1_2bop2"]
+[ext_resource type="PackedScene" uid="uid://cvw3dhlk7tmgt" path="res://Scenes/Enemy.tscn" id="2_mdv8j"]
+
+[node name="Spawner" type="Node2D"]
+script = ExtResource("1_2bop2")
+enemy_scene = ExtResource("2_mdv8j")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_spawn_timer_timeout"]
