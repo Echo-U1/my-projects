@@ -1,0 +1,116 @@
+.review-page {
+    font-family: 'Parkinsans', sans-serif;
+    color: white;
+    background-color: black;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 800px; /* Limit the width for readability */
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+}
+
+.review-page h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: rgb(255, 102, 0);
+}
+
+.review-page h2 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    color: rgb(255, 102, 0);
+}
+
+.review-page h3 {
+    font-size: 1.2rem;
+    margin-top: 20px;
+    color: rgb(253, 253, 253);
+}
+
+.review-page section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.review-page textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    background-color: #333;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    resize: vertical;
+    min-height: 120px;
+    box-sizing: border-box;
+}
+
+.review-page button {
+    background-color: rgb(39, 176, 255);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+    width: 100%; /* Make button span the entire width */
+}
+
+.review-page button:hover {
+    background-color: rgb(30, 130, 190);
+}
+
+.review-page button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+.review-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.review-list li {
+    background-color: #222;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.review-list li:nth-child(even) {
+    background-color: #333;
+}
+
+.review-list li:nth-child(odd) {
+    background-color: #444;
+}
+
+@media (max-width: 768px) {
+    .review-page {
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    .review-page h1 {
+        font-size: 2rem;
+    }
+
+    .review-page h2 {
+        font-size: 1.4rem;
+    }
+
+    .review-page textarea {
+        font-size: 0.9rem;
+    }
+
+    .review-page button {
+        font-size: 1rem;
+    }
+}

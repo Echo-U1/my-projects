@@ -1,0 +1,41 @@
+/* General Styling */
+div {
+  font-family: sans-serif;
+}
+
+/* Grid Layout for Pokémon Cards */
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px; /* Adjust the gap between grid items */
+  padding: 16px; /* Optional padding for the grid */
+}
+
+/* Individual Pokémon Card Styling */
+.pokemon-card {
+  border: 1px solid #ddd; /* Border for each card */
+  border-radius: 8px; /* Rounded corners */
+  text-align: center; /* Center the text */
+  padding: 8px; /* Inner padding */
+  background-color: #f9f9f9; /* Background color */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.pokemon-card img {
+  max-width: 100%; /* Ensure image fits within the card */
+  height: auto; /* Maintain aspect ratio */
+}
+
+/* Type Badges Styling */
+.types {
+  margin-top: 8px; /* Add some space above the types */
+}
+
+.type {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  color: white; /* Text color for better contrast */
+  font-size: 0.9em; /* Slightly smaller font for types */
+  margin: 2px; /* Space between type tags */
+}

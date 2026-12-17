@@ -1,0 +1,90 @@
+header{
+    font-family: Arial, Helvetica, sans-serif;
+    
+}
+
+.title{
+    border: 1px, solid rgb(221, 83, 18);
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    background-color: rgb(150, 20, 20);
+    font-family:sans-serif;
+    color: aliceblue;
+    text-align: center;
+    text-shadow: 0 5px 15px;
+    font-size: 20px;
+    font-weight: bolder;
+    padding: 50px;
+    padding-bottom: 10px;
+    padding: 10px;
+    
+    
+}
+
+
+Body{
+    
+    .name{
+        text-align: center;
+      color: rgb(255, 90, 61);  
+      font-weight: bold;
+      text-shadow: 0 5px 15px;
+    }
+    p{
+        border: 1px solid white;
+        padding: 15px;
+        border-radius: 10px;
+        color: aliceblue;
+        margin-right: 10px;
+        margin-left: 10px;
+        text-align: justify;
+        text-shadow: 0 5px 15px;
+        
+    }
+    background-color: rgb(29, 26, 26);
+    padding: 60px;
+    font-family: Arial, Helvetica, sans-serif;
+    
+    
+}
+
+.background{
+    padding: 500px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    background-color: rgb(156, 0, 0);
+    background-image: url('https://wallpaperaccess.com/full/6604090.gif');
+    
+   
+    .picture{
+      
+        img{
+            
+            height: 350px;
+            width:350px;
+            margin-left: 190px;
+            
+
+        }
+       
+    }
+
+
+}
+
+
+
+footer{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: black;
+    font-weight: bolder;
+    padding: 30px;
+    h4{
+        color: aliceblue;
+        text-align: center;
+        
+    }
+
+        
+       
+}
