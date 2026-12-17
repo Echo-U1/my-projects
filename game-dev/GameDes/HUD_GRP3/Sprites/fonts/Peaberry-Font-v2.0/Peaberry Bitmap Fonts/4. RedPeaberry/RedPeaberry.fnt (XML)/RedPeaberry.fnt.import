@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://w27gfxxuf8jr"
+path="res://.godot/imported/RedPeaberry.fnt-bb0089bc6f939413163cb1cc3b9baf0c.fontdata"
+
+[deps]
+
+source_file="res://Sprites/fonts/Peaberry-Font-v2.0/Peaberry Bitmap Fonts/4. RedPeaberry/RedPeaberry.fnt (XML)/RedPeaberry.fnt"
+dest_files=["res://.godot/imported/RedPeaberry.fnt-bb0089bc6f939413163cb1cc3b9baf0c.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

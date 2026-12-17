@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://chw8d0cigxwcf"
+path="res://.godot/imported/GoldPeaberry.fnt-75c47180756e48edbc5e0ea821a108c3.fontdata"
+
+[deps]
+
+source_file="res://Sprites/fonts/Peaberry-Font-v2.0/Peaberry Bitmap Fonts/6. GoldPeaberry/GoldPeaberry.fnt (XML)/GoldPeaberry.fnt"
+dest_files=["res://.godot/imported/GoldPeaberry.fnt-75c47180756e48edbc5e0ea821a108c3.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

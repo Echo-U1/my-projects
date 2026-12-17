@@ -1,0 +1,88 @@
+[gd_scene load_steps=10 format=3 uid="uid://cfilivc4plcyn"]
+
+[ext_resource type="PackedScene" uid="uid://3fxa7jixnowc" path="res://Scenes/player.tscn" id="1_0ba56"]
+[ext_resource type="Script" uid="uid://denkxrcdxbmd1" path="res://Scripts/level.gd" id="1_vsvp5"]
+[ext_resource type="PackedScene" uid="uid://dgysdax3gxd7s" path="res://Scenes/hud.tscn" id="3_8rbpu"]
+[ext_resource type="Script" uid="uid://b25jwekdhof5m" path="res://Scripts/healthbar.gd" id="4_fuudy"]
+[ext_resource type="Texture2D" uid="uid://c5ycmwtftrfjg" path="res://Sprites/Healthbars/healthbarUnder.png" id="6_ienac"]
+[ext_resource type="Texture2D" uid="uid://d2pjdm2ofm8sv" path="res://Sprites/Healthbars/healthbarProgress.png" id="7_5rrr5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ba56"]
+size = Vector2(20, 1079)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vsvp5"]
+size = Vector2(1880, 20)
+
+[sub_resource type="Curve2D" id="Curve2D_8rbpu"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1037, -594, 0, 0, 0, 0, 1029, 620, 0, 0, 0, 0, -1014, 599, 0, 0, 0, 0, -1019, -583, 0, 0, 0, 0, -1009, -581, 0, 0, 0, 0, 1037, -594)
+}
+point_count = 6
+
+[node name="Level" type="Node2D" node_paths=PackedStringArray("player", "healthbar") groups=["enemies"]]
+script = ExtResource("1_vsvp5")
+player = NodePath("Player")
+healthbar = NodePath("HUD/healthbar")
+
+[node name="Player" parent="." instance=ExtResource("1_0ba56")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(3, 29)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 5
+
+[node name="Left" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-946, 29.5)
+shape = SubResource("RectangleShape2D_0ba56")
+
+[node name="Right" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(954, 29)
+shape = SubResource("RectangleShape2D_0ba56")
+
+[node name="Top" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(3, -499)
+shape = SubResource("RectangleShape2D_vsvp5")
+
+[node name="Bottom" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(3, 559)
+shape = SubResource("RectangleShape2D_vsvp5")
+
+[node name="MobTimer" type="Timer" parent="."]
+wait_time = 0.7
+
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_8rbpu")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+unique_name_in_owner = true
+position = Vector2(1037, -594)
+rotation = 1.57739
+
+[node name="HUD" parent="." instance=ExtResource("3_8rbpu")]
+
+[node name="healthbar" type="TextureProgressBar" parent="HUD" node_paths=PackedStringArray("player")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -342.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 60.0
+grow_horizontal = 0
+nine_patch_stretch = true
+texture_under = ExtResource("6_ienac")
+texture_progress = ExtResource("7_5rrr5")
+script = ExtResource("4_fuudy")
+player = NodePath("../../Player")
+
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]

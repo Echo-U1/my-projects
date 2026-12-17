@@ -1,0 +1,9 @@
+[gd_resource type="DynamicFont" load_steps=2 format=2]
+
+[ext_resource type="DynamicFontData" uid="uid://c6klgc3dkjjtq" path="res://Sprites/fonts/cmu-typewriter/Typewriter/cmuntt.ttf" id="1"]
+
+[resource]
+
+size = 32
+font_data = ExtResource( 1 )
+

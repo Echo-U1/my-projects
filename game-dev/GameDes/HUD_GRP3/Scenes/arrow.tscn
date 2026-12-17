@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://bgy1w1n2w6lp8"]
 
-[ext_resource type="Script" uid="uid://bg024aw0o780l" path="res://Codes/arrow.gd" id="1_2ndhl"]
+[ext_resource type="Script" uid="uid://bg024aw0o780l" path="res://Scripts/arrow.gd" id="1_2ndhl"]
 [ext_resource type="Texture2D" uid="uid://b8t6vx81num6m" path="res://Sprites/Arrows_pack.png" id="2_h5x2m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_40cdi"]
@@ -19,10 +19,11 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2jc3y"]
-radius = 5.0
-height = 32.0
+radius = 11.0
+height = 42.0
 
 [node name="Arrow" type="Area2D"]
+collision_mask = 6
 script = ExtResource("1_2ndhl")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -38,3 +39,5 @@ shape = SubResource("CapsuleShape2D_2jc3y")
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
 position = Vector2(-2, -0.125)
 scale = Vector2(1.775, 0.6125)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

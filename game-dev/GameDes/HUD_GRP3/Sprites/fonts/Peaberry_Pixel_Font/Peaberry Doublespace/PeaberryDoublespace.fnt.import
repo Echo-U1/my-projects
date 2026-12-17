@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://whx6hl5d70tg"
+path="res://.godot/imported/PeaberryDoublespace.fnt-d69d7d7dcdeb7b816604a014da4c9af6.fontdata"
+
+[deps]
+
+source_file="res://Sprites/fonts/Peaberry_Pixel_Font/Peaberry Doublespace/PeaberryDoublespace.fnt"
+dest_files=["res://.godot/imported/PeaberryDoublespace.fnt-d69d7d7dcdeb7b816604a014da4c9af6.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
