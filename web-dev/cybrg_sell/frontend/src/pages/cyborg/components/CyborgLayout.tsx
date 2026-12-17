@@ -1,0 +1,23 @@
+import type { ReactNode } from 'react';
+import Navigation from './Navigation';
+
+interface CyborgLayoutProps {
+  children: ReactNode;
+  cartItemsCount?: number;
+}
+
+const CyborgLayout = ({ children }: CyborgLayoutProps) => {
+  return (
+    <div
+      style={{ fontFamily: "'Orbitron',san serif" }}
+      className="min-h-screen bg-slate-950"
+    >
+      <Navigation />
+      <main className="max-w-7xl mx-auto py-6 px-4 pt-20">
+        {children}
+      </main>
+    </div>
+  );
+};
+
+export default CyborgLayout;
